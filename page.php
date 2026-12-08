@@ -18,7 +18,8 @@ while( have_posts( ) ) :
     the_post( );
 
     // give the homepage its own introduction
-    if( is_front_page( ) && ! post_password_required( ) ) {
+    $home = is_front_page( ) && ! post_password_required( );
+    if( $home ) {
         get_template_part( 'partials/content/home-hero' );
     } else {
         get_template_part( 'partials/content/hero', null, array(
@@ -27,7 +28,7 @@ while( have_posts( ) ) :
         ) );
     }
     ?>
-    <article id="page-<?php the_ID( ); ?>" <?php post_class( 'section article-content' ); ?>>
+    <article id="page-<?php the_ID( ); ?>" <?php post_class( $home ? 'home-content article-content' : 'section article-content' ); ?>>
         <?php
         the_content( );
         wp_link_pages( );

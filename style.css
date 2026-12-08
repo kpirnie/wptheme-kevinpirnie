@@ -395,6 +395,10 @@ a:hover {
     gap: 1.75rem;
 }
 
+.home-hero + .home-content > .section:first-child {
+    border-top: 1px solid var(--kp-border);
+}
+
 .home-hero-eyebrow {
     display: inline-block;
     padding: 0.2rem 0.75rem;

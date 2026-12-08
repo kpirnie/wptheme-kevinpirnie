@@ -4,6 +4,7 @@
 
 @source '../../*.php';
 @source '../../partials/**/*.php';
+@source '../../patterns/**/*.php';
 @source '../../work/**/*.php';
 @source '../js/**/*.js';
 

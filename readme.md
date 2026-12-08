@@ -14,6 +14,12 @@ Personal WordPress theme for [kevinpirnie.com](https://kevinpirnie.com): a dark 
 
 Set a static homepage under Settings → Reading. Use Appearance → Homepage Hero to edit the introduction, select a portrait from the Media Library, and set the Projects and Contact button destinations. Edit the rest of the homepage in the page editor.
 
+## Homepage sections
+
+In the page editor, insert **Homepage Sections** from Patterns. It adds Applications, Services, Latest Articles, and CTA Display in order. Select a published CTA in the CTA Display settings, or use Mini Contact Form in that spot.
+
+Set the hero’s Projects button to `#projects` to jump to the Applications block. Set the Contact button to `#contact` for the pattern’s CTA, or point it to the existing contact page. If you use the mini form instead, give it the `contact` anchor in the block settings.
+
 ## Applications
 
 Create applications in WordPress under Applications. Use the excerpt for the card description, Featured Image for the screenshot, and Application Options for the product link and icon. Pick an icon from the Sprite Icon dropdown. Set Order to control the sequence.
