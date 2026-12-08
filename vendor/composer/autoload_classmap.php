@@ -7,6 +7,17 @@ $baseDir = dirname($vendorDir);
 
 return array(
     'Composer\\InstalledVersions' => $vendorDir . '/composer/InstalledVersions.php',
+    'KPT_Applications' => $baseDir . '/work/inc/theme-applications.php',
+    'KPT_CTA' => $baseDir . '/work/inc/theme-cta.php',
+    'KPT_Contact_Form' => $baseDir . '/work/inc/theme-contact-form.php',
+    'KPT_Cookie_Consent' => $baseDir . '/work/inc/theme-cookie-consent.php',
+    'KPT_Critical_CSS' => $baseDir . '/work/inc/theme-critical-css.php',
+    'KPT_Icons' => $baseDir . '/work/inc/theme-icons.php',
+    'KPT_Portfolio' => $baseDir . '/work/inc/theme-portfolio.php',
+    'KPT_Resume' => $baseDir . '/work/inc/theme-resume.php',
+    'KPT_Services' => $baseDir . '/work/inc/theme-services.php',
+    'KPT_Shortcodes' => $baseDir . '/work/inc/theme-shortcodes.php',
+    'KPT_Widgets' => $baseDir . '/work/inc/theme-widgets.php',
     'KP\\WPFieldFramework\\BlockGenerator' => $vendorDir . '/kevinpirnie/kpt-wpfieldframework/src/BlockGenerator.php',
     'KP\\WPFieldFramework\\ExportImport' => $vendorDir . '/kevinpirnie/kpt-wpfieldframework/src/ExportImport.php',
     'KP\\WPFieldFramework\\FieldTypes' => $vendorDir . '/kevinpirnie/kpt-wpfieldframework/src/FieldTypes.php',

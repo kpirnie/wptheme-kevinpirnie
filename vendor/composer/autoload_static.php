@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit685c8b31d19873871591d1eac39f59fa
+class ComposerStaticInit145af5fb6c599eff9b6bd9b1ffcb83ef
 {
     public static $files = array (
         'ba9d48e15f523509ccea42e2c2c173d6' => __DIR__ . '/../..' . '/work/kpt.php',
@@ -26,6 +26,17 @@ class ComposerStaticInit685c8b31d19873871591d1eac39f59fa
 
     public static $classMap = array (
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
+        'KPT_Applications' => __DIR__ . '/../..' . '/work/inc/theme-applications.php',
+        'KPT_CTA' => __DIR__ . '/../..' . '/work/inc/theme-cta.php',
+        'KPT_Contact_Form' => __DIR__ . '/../..' . '/work/inc/theme-contact-form.php',
+        'KPT_Cookie_Consent' => __DIR__ . '/../..' . '/work/inc/theme-cookie-consent.php',
+        'KPT_Critical_CSS' => __DIR__ . '/../..' . '/work/inc/theme-critical-css.php',
+        'KPT_Icons' => __DIR__ . '/../..' . '/work/inc/theme-icons.php',
+        'KPT_Portfolio' => __DIR__ . '/../..' . '/work/inc/theme-portfolio.php',
+        'KPT_Resume' => __DIR__ . '/../..' . '/work/inc/theme-resume.php',
+        'KPT_Services' => __DIR__ . '/../..' . '/work/inc/theme-services.php',
+        'KPT_Shortcodes' => __DIR__ . '/../..' . '/work/inc/theme-shortcodes.php',
+        'KPT_Widgets' => __DIR__ . '/../..' . '/work/inc/theme-widgets.php',
         'KP\\WPFieldFramework\\BlockGenerator' => __DIR__ . '/..' . '/kevinpirnie/kpt-wpfieldframework/src/BlockGenerator.php',
         'KP\\WPFieldFramework\\ExportImport' => __DIR__ . '/..' . '/kevinpirnie/kpt-wpfieldframework/src/ExportImport.php',
         'KP\\WPFieldFramework\\FieldTypes' => __DIR__ . '/..' . '/kevinpirnie/kpt-wpfieldframework/src/FieldTypes.php',
@@ -41,9 +52,9 @@ class ComposerStaticInit685c8b31d19873871591d1eac39f59fa
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit685c8b31d19873871591d1eac39f59fa::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit685c8b31d19873871591d1eac39f59fa::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit685c8b31d19873871591d1eac39f59fa::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit145af5fb6c599eff9b6bd9b1ffcb83ef::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit145af5fb6c599eff9b6bd9b1ffcb83ef::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit145af5fb6c599eff9b6bd9b1ffcb83ef::$classMap;
 
         }, null, ClassLoader::class);
     }

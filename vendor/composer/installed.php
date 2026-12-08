@@ -1,7 +1,7 @@
 <?php return array(
     'root' => array(
         'name' => 'kevins/theme',
-        'pretty_version' => '2',
+        'pretty_version' => '2.0.0',
         'version' => '2.0.0.0',
         'reference' => null,
         'type' => 'project',
@@ -20,7 +20,7 @@
             'dev_requirement' => false,
         ),
         'kevins/theme' => array(
-            'pretty_version' => '2',
+            'pretty_version' => '2.0.0',
             'version' => '2.0.0.0',
             'reference' => null,
             'type' => 'project',
