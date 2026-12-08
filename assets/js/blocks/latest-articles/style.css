@@ -1,0 +1,60 @@
+.kpt-latest-articles-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-block-end: 1rem;
+}
+
+.kpt-latest-articles-header h2 {
+    margin: 0;
+}
+
+.kpt-article-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    color: var(--kp-muted, #bdc9db);
+    font-size: 0.875rem;
+}
+
+.kpt-latest-articles .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem;
+}
+
+.kpt-latest-articles .kpt-article-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    border: 1px solid var(--kp-border, #364b63);
+    border-radius: 0.625rem;
+    background: var(--kp-surface, #111e31);
+    color: var(--kp-text, #f5f7ff);
+}
+
+.kpt-latest-articles .kpt-article-card :is(h2, h3) {
+    margin: 0 0 0.5rem;
+    font-size: 1.15rem;
+    overflow-wrap: anywhere;
+}
+
+.kpt-latest-articles .kpt-article-card :is(h2, h3) a {
+    color: inherit;
+}
+
+.kpt-latest-articles .kpt-article-card p {
+    margin: 0 0 0.75rem;
+    color: var(--kp-muted, #bdc9db);
+}
+
+.kpt-latest-articles .kpt-article-card-meta {
+    margin-block-start: auto;
+}
+
+.kpt-latest-articles .kpt-article-card-meta a {
+    color: inherit;
+}

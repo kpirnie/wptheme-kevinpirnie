@@ -85,6 +85,11 @@ if( ! class_exists( 'KPT' ) ) {
             require_once KPT_PATH . 'work/inc/theme-resume.php';
             ( new KPT_Resume( ) ) -> init( );
 
+            // register the latest articles block
+            add_action( 'init', function ( ) {
+                register_block_type( KPT_PATH . 'assets/js/blocks/latest-articles' );
+            } );
+
             // pull in the theme stylesheet
             add_action( 'wp_enqueue_scripts', function ( ) {
                 $version = wp_get_theme( ) -> get( 'Version' );

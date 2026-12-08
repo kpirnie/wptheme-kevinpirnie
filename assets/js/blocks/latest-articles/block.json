@@ -1,0 +1,30 @@
+{
+    "apiVersion": 3,
+    "name": "kpt/latest-articles",
+    "title": "Latest Articles",
+    "description": "Show the three most recent published articles.",
+    "category": "widgets",
+    "icon": "admin-post",
+    "textdomain": "kpt",
+    "attributes": {
+        "heading": {
+            "type": "string",
+            "default": "From the Notebook."
+        },
+        "archiveUrl": {
+            "type": "string",
+            "default": ""
+        },
+        "anchor": {
+            "type": "string"
+        }
+    },
+    "supports": {
+        "align": ["wide", "full"],
+        "anchor": true,
+        "html": false
+    },
+    "editorScript": "file:./editor.js",
+    "style": "file:./style.css",
+    "render": "file:./render.php"
+}

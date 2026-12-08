@@ -21,11 +21,7 @@ defined( 'ABSPATH' ) || die( 'No direct script access allowed' );
     <?php if( have_posts( ) ) : ?>
         <div class="cards">
             <?php while( have_posts( ) ) : the_post( ); ?>
-                <article <?php post_class( 'card' ); ?>>
-                    <h2><a href="<?php the_permalink( ); ?>"><?php the_title( ); ?></a></h2>
-                    <?php the_excerpt( ); ?>
-                    <time datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_date( ) ); ?></time>
-                </article>
+                <?php get_template_part( 'partials/content/article-card' ); ?>
             <?php endwhile; ?>
         </div>
         <?php the_posts_pagination( ); ?>
