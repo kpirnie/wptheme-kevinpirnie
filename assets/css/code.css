@@ -1,0 +1,49 @@
+pre {
+    max-width: 100%;
+    padding: 0.875rem 1rem;
+    overflow: auto;
+    border-inline-start: 3px solid var(--kp-orange);
+    background: #080f1b;
+}
+
+.kpt-code-block {
+    position: relative;
+    min-width: 0;
+}
+
+.kpt-code-block pre {
+    margin-block: 0 1rem;
+    padding-inline-end: 3.25rem;
+}
+
+.kpt-code-copy {
+    position: absolute;
+    inset: 0.375rem 0.375rem auto auto;
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border: 1px solid var(--kp-border);
+    border-radius: 0.375rem;
+    background: var(--kp-surface);
+    color: var(--kp-text);
+    cursor: pointer;
+}
+
+.kpt-code-copy svg {
+    width: 1rem;
+    height: 1rem;
+    fill: currentColor;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .kpt-code-copy {
+            opacity: 0;
+        }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .kpt-code-block:is(:hover, :focus-within) .kpt-code-copy {
+            opacity: 1;
+        }
+}
