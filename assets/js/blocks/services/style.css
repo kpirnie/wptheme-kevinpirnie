@@ -4,31 +4,22 @@
 }
 
 .kpt-service {
-    display: grid;
-    grid-template-columns: 2.5rem minmax(0, 1fr);
+    display: flex;
     align-items: start;
     gap: 0.875rem;
 }
 
 .kpt-service-icon {
+    width: 2.5rem;
     aspect-ratio: 1;
-}
-
-.kpt-service-icon:empty {
-    border: 1px solid var(--kp-border, #364b63);
-    border-radius: 0.375rem;
-    background: var(--kp-surface, #111e31);
+    flex: none;
 }
 
 .kpt-service-icon .kpt-sprite-icon {
     color: var(--kp-orange, #fd6a4f);
-}
-
-.kpt-service-icon :is(img, .kpt-sprite-icon) {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: contain;
 }
 
 .kpt-service-content :is(h2, h3) {

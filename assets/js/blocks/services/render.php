@@ -49,17 +49,15 @@ $heading = trim( $attributes['heading'] );
             $id = $service -> ID;
 
             // pull the icon and optional link from the service record
-            $icon    = KPT_Icons::render(
-                (string) get_post_meta( $id, 'service_sprite_icon', true ),
-                (int) get_post_meta( $id, 'service_icon', true )
-            );
+            $icon    = KPT_Icons::render( (string) get_post_meta( $id, 'service_sprite_icon', true ) );
             $link    = get_post_meta( $id, 'service_link', true );
             $url     = esc_url( $link['url'] ?? '' );
             $title   = get_the_title( $id ) ?: __( 'Untitled service', 'kpt' );
             ?>
             <article class="kpt-service">
-                <?php // The icon renderer escapes its output. ?>
-                <div class="kpt-service-icon" aria-hidden="true"><?php echo $icon; ?></div>
+                <?php if( $icon ) : ?>
+                    <div class="kpt-service-icon"><?php echo $icon; // The icon renderer escapes its output. ?></div>
+                <?php endif; ?>
                 <div class="kpt-service-content">
                     <?php if( $heading ) : ?>
                         <h3><?php echo esc_html( $title ); ?></h3>

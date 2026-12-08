@@ -55,13 +55,9 @@
 
 .kpt-application-title .kpt-sprite-icon {
     color: var(--kp-orange, #fd6a4f);
-}
-
-.kpt-application-title :is(img, .kpt-sprite-icon) {
     width: 1.75rem;
     height: 1.75rem;
     flex: none;
-    object-fit: contain;
 }
 
 .kpt-application-title :is(h2, h3) {

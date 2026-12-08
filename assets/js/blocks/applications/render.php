@@ -58,10 +58,7 @@ $link    = esc_url( $attributes['linkUrl'] );
 
             // pull the media and link from the application record
             $screenshot = get_the_post_thumbnail( $id, 'medium_large' );
-            $logo       = KPT_Icons::render(
-                (string) get_post_meta( $id, 'application_sprite_icon', true ),
-                (int) get_post_meta( $id, 'application_logo', true )
-            );
+            $icon       = KPT_Icons::render( (string) get_post_meta( $id, 'application_sprite_icon', true ) );
             $product    = get_post_meta( $id, 'application_link', true );
             $url        = esc_url( $product['url'] ?? '' );
             $title      = get_the_title( $id ) ?: __( 'Untitled application', 'kpt' );
@@ -71,7 +68,7 @@ $link    = esc_url( $attributes['linkUrl'] );
                     <?php echo $screenshot; // WordPress renders and escapes the attachment markup. ?>
                 </div>
                 <div class="kpt-application-title">
-                    <?php echo $logo; // The icon renderer escapes its output. ?>
+                    <?php echo $icon; // The icon renderer escapes its output. ?>
                     <?php if( $heading ) : ?>
                         <h3><?php echo esc_html( $title ); ?></h3>
                     <?php else : ?>

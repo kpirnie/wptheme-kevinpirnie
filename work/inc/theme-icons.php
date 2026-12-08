@@ -50,15 +50,14 @@ class KPT_Icons {
     /**
      * render
      *
-     * Render an icon from our sprite or fall back to the existing image.
+     * Render the selected icon from our sprite.
      *
      * @since 8.4
      * @access public
      * @param string $icon The selected sprite icon ID.
-     * @param int $image_id The optional Media Library attachment ID.
      * @return string Icon markup, if available.
     */
-    public static function render( string $icon, int $image_id ) : string {
+    public static function render( string $icon ) : string {
 
         // use the sprite only when the selected symbol exists
         if( isset( self::choices( )[$icon] ) ) {
@@ -70,7 +69,7 @@ class KPT_Icons {
             );
         }
 
-        return $image_id ? wp_get_attachment_image( $image_id, 'thumbnail', false, array( 'alt' => '' ) ) : '';
+        return '';
 
     }
 
