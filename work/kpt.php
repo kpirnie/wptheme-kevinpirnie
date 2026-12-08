@@ -90,6 +90,10 @@ if( ! class_exists( 'KPT' ) ) {
                 register_block_type( KPT_PATH . 'assets/js/blocks/latest-articles' );
             } );
 
+            // fire up the existing calls to action
+            require_once KPT_PATH . 'work/inc/theme-cta.php';
+            ( new KPT_CTA( ) ) -> init( );
+
             // pull in the theme stylesheet
             add_action( 'wp_enqueue_scripts', function ( ) {
                 $version = wp_get_theme( ) -> get( 'Version' );

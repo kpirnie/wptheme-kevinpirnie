@@ -1,0 +1,27 @@
+{
+    "apiVersion": 3,
+    "name": "kpt/cta-block",
+    "title": "CTA Display",
+    "description": "Display a saved call to action.",
+    "category": "widgets",
+    "icon": "megaphone",
+    "textdomain": "kpt",
+    "keywords": ["call to action", "banner"],
+    "attributes": {
+        "ctaId": {
+            "type": "number",
+            "default": 0
+        },
+        "anchor": {
+            "type": "string"
+        }
+    },
+    "supports": {
+        "align": ["wide", "full"],
+        "anchor": true,
+        "html": false
+    },
+    "editorScript": "file:./editor.js",
+    "style": "file:./style.css",
+    "render": "file:./render.php"
+}
