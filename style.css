@@ -423,8 +423,7 @@ a:hover {
     align-items: center;
     min-height: clamp(12rem, 23vw, 20rem);
     overflow: hidden;
-    border: 1px solid var(--kp-border);
-    border-radius: 0.625rem;
+    border-bottom: 1px solid var(--kp-border);
     background: var(--kp-surface);
 }
 
@@ -446,7 +445,7 @@ a:hover {
 }
 
 .compact-hero-content {
-    padding: clamp(1rem, 4vw, 3rem);
+    padding-block: clamp(1rem, 4vw, 3rem);
 }
 
 .compact-hero h1 {
@@ -484,10 +483,6 @@ a:hover {
     display: grid;
     align-items: center;
     gap: 1.75rem;
-}
-
-.home-hero + .home-content > .section:first-child {
-    border-top: 1px solid var(--kp-border);
 }
 
 .home-hero-eyebrow {
@@ -1008,7 +1003,6 @@ pre {
     isolation: isolate;
     overflow: hidden;
     min-height: clamp(18rem, 30vw, 27rem);
-    padding-inline: clamp(1rem, 3vw, 2.5rem);
     border-bottom: 1px solid var(--kp-border);
 }
 
@@ -1030,9 +1024,17 @@ pre {
     background: url("assets/images/infrastructure.svg") center / cover no-repeat;
 }
 
-.compact-hero {
-    border-radius: 0.5rem;
-    margin-block-start: 1rem;
+/* Full-bleed heroes with content aligned to the page shell. */
+#content > :is(.home-hero, .compact-hero) {
+    width: 100cqw;
+    margin-inline: calc((100% - 100cqw) / 2);
+    padding-inline: max(var(--kp-gutter), calc((100cqw - 90rem) / 2));
+    margin-block-start: 0;
+    border-radius: 0;
+}
+
+.home-hero + .home-content > .section:first-child {
+    border-top: 0;
 }
 
 .compact-hero-content h1 {
