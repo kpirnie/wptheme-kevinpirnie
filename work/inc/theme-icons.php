@@ -48,6 +48,22 @@ class KPT_Icons {
     }
 
     /**
+     * sprite_url
+     *
+     * Get the shared sprite URL with its asset version.
+     *
+     * @since 8.4
+     * @access public
+     * @return string The versioned sprite URL.
+    */
+    public static function sprite_url( ) : string {
+
+        $path = 'assets/images/icons.svg';
+        return add_query_arg( 'ver', (string) filemtime( KPT_PATH . $path ), get_template_directory_uri( ) . '/' . $path );
+
+    }
+
+    /**
      * render
      *
      * Render the selected icon from our sprite.
@@ -60,16 +76,88 @@ class KPT_Icons {
     public static function render( string $icon ) : string {
 
         // use the sprite only when the selected symbol exists
-        if( isset( self::choices( )[$icon] ) ) {
-            $source = get_template_directory_uri( ) . '/assets/images/icons.svg#' . $icon;
-
-            return sprintf(
-                '<svg class="kpt-sprite-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="%s"></use></svg>',
-                esc_url( $source )
-            );
+        if( ! isset( self::choices( )[$icon] ) ) {
+            return '';
         }
 
-        return '';
+        return sprintf(
+            '<svg class="kpt-sprite-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="%s"></use></svg>',
+            esc_url( self::sprite_url( ) . '#' . $icon )
+        );
+
+    }
+
+    /**
+     * social_menu_title
+     *
+     * Add the sprite icon to the assigned social menu links.
+     *
+     * @since 8.4
+     * @access public
+     * @param string $title The menu item's title.
+     * @param WP_Post $item The menu item.
+     * @param stdClass $args The menu arguments.
+     * @return string The title with its social icon.
+    */
+    public static function social_menu_title( string $title, WP_Post $item, stdClass $args ) : string {
+
+        if( 'social' !== ( $args -> theme_location ?? '' ) ) {
+            return $title;
+        }
+
+        $classes = (array) $item -> classes;
+        $url = (array) wp_parse_url( $item -> url );
+        $host = preg_replace( '/^(?:www|m)\./', '', strtolower( $url['host'] ?? '' ) );
+
+        // match the original icon classes before inferring an icon from the URL
+        $icons = array(
+            'github'      => array( 'github.com', 'gist.github.com', 'icon-github', 'icon-github-alt' ),
+            'linkedin'    => array( 'linkedin.com', 'icon-linkedin', 'icon-linkedin-in' ),
+            'facebook'    => array( 'facebook.com', 'icon-facebook', 'icon-facebook-f' ),
+            'instagram'   => array( 'instagram.com', 'icon-instagram' ),
+            'x'           => array( 'x.com', 'twitter.com', 'icon-twitter', 'icon-x-twitter' ),
+            'mastodon'    => array( 'mastodon.social', 'icon-mastodon' ),
+            'bluesky'     => array( 'bsky.app', 'icon-bluesky' ),
+            'youtube'     => array( 'youtube.com', 'youtu.be', 'icon-youtube' ),
+            'threads'     => array( 'threads.net', 'threads.com', 'icon-threads' ),
+            'discord'     => array( 'discord.com', 'discord.gg', 'icon-discord' ),
+            'rss'         => array( 'icon-rss', 'icon-square-rss' ),
+        );
+
+        $name = 'link';
+        foreach( $icons as $key => $matches ) {
+            if( array_intersect( $classes, $matches ) ) {
+                $name = $key;
+                break;
+            }
+        }
+
+        if( 'link' === $name ) {
+            foreach( $icons as $key => $matches ) {
+                if( in_array( $host, $matches, true ) ) {
+                    $name = $key;
+                    break;
+                }
+            }
+
+            if( 'link' === $name && preg_match( '~/(?:feed|rss)/?$~i', $url['path'] ?? '' ) ) {
+                $name = 'rss';
+            }
+        }
+
+        $icon = sprintf(
+            '<svg class="kpt-social-icon" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><use width="640" height="640" href="%s"></use></svg>',
+            esc_url( self::sprite_url( ) . '#social-' . $name )
+        );
+        $label = esc_html( trim( wp_strip_all_tags( $title ) ) ?: ( $host ?: __( 'Social link', 'kpt' ) ) );
+
+        // icon-only items still need the menu label for screen readers
+        if( in_array( 'symbol-only', $classes, true ) ) {
+            return $icon . '<span class="screen-reader-text">' . $label . '</span>';
+        }
+
+        $contents = in_array( 'symbol-right', $classes, true ) ? $label . $icon : $icon . $label;
+        return '<span class="kpt-social-link">' . $contents . '</span>';
 
     }
 

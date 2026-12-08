@@ -138,7 +138,7 @@
     }
 
     .kpt-resume-print main,
-    .kpt-resume-page .article-content > :is(p, ul, ol, blockquote) {
+    .kpt-resume-page .article-content > :is(ul, ol) {
         max-width: none;
     }
 

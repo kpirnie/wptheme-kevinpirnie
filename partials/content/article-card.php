@@ -45,4 +45,9 @@ $category = $categories[0] ?? null;
             <a href="<?php echo esc_url( get_category_link( $category ) ); ?>"><?php echo esc_html( $category -> name ); ?></a>
         <?php endif; ?>
     </div>
+    <a class="kpt-article-more" href="<?php echo esc_url( $url ); ?>">
+        <?php esc_html_e( 'Read More', 'kpt' ); ?>
+        <span class="screen-reader-text"><?php echo esc_html( ' ' . $title ); ?></span>
+        <span aria-hidden="true">→</span>
+    </a>
 </article>

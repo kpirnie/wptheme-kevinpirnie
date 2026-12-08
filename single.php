@@ -44,9 +44,11 @@ while( have_posts( ) ) :
 
                 // keep the article taxonomy links with the article
                 if( $article && ! post_password_required( ) ) {
-                    the_category( ', ' );
-                    the_tags( '<p>', ', ', '</p>' );
-                    the_post_navigation( );
+                    get_template_part( 'partials/content/article-taxonomies' );
+                    the_post_navigation( array(
+                        'prev_text' => '<span class="kpt-post-page-label">' . esc_html__( 'Previous Article', 'kpt' ) . '</span>%title',
+                        'next_text' => '<span class="kpt-post-page-label">' . esc_html__( 'Next Article', 'kpt' ) . '</span>%title',
+                    ) );
                 }
                 ?>
             </article>

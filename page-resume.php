@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || die( 'No direct script access allowed' );
 // pull in the shared resume and print styles
 $version = wp_get_theme( ) -> get( 'Version' );
 $assets = get_template_directory_uri( ) . '/assets/';
-wp_enqueue_style( 'kpt-resume', $assets . 'css/resume.css', array( ), $version );
+wp_enqueue_style( 'kpt-resume', $assets . 'css/resume.css', array( ), (string) filemtime( KPT_PATH . 'assets/css/resume.css' ) );
 
 // serve the same content in a print-friendly document
 if( '1' === ( $_GET['kpt_resume_print'] ?? '' ) && have_posts( ) && ! post_password_required( get_queried_object_id( ) ) ) {
