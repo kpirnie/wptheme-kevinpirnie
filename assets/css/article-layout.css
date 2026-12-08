@@ -95,7 +95,8 @@
 
 @media (min-width: 64rem) {
     .article-listing .cards > .card:first-child:has(.kpt-article-card-image img) .kpt-article-more {
-            justify-self: start;
+            justify-self: end;
+            align-self: end;
         }
 }
 
