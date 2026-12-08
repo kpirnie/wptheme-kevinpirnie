@@ -77,6 +77,10 @@ if( ! class_exists( 'KPT' ) ) {
             require_once KPT_PATH . 'work/inc/theme-portfolio.php';
             ( new KPT_Portfolio( ) ) -> init( );
 
+            // fire up the contact submissions and blocks
+            require_once KPT_PATH . 'work/inc/theme-contact-form.php';
+            ( new KPT_Contact_Form( ) ) -> init( );
+
             // pull in the theme stylesheet
             add_action( 'wp_enqueue_scripts', function ( ) {
                 $version = wp_get_theme( ) -> get( 'Version' );

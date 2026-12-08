@@ -26,6 +26,10 @@ Create services under Services. Use the excerpt for the summary, and Service Opt
 
 Add the Services block to any page and choose its heading, count, and order in the block settings.
 
+## Contact forms
+
+Use **Contact Form** for the full form or **Mini Contact Form** for a shorter CTA. Both forms save entries under **Contact Form** and notify the WordPress administration email address. If reCAPTCHA is enabled, configure both v3 keys under **Theme Options**.
+
 ## Styles
 
 WordPress loads the mobile-first base styles directly from `style.css`. Tailwind utilities are built from `assets/css/main.css` using the theme templates and scripts as sources.
