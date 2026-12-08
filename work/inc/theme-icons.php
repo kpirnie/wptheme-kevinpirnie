@@ -111,17 +111,26 @@ class KPT_Icons {
 
         // match the original icon classes before inferring an icon from the URL
         $icons = array(
-            'github'      => array( 'github.com', 'gist.github.com', 'icon-github', 'icon-github-alt' ),
-            'linkedin'    => array( 'linkedin.com', 'icon-linkedin', 'icon-linkedin-in' ),
-            'facebook'    => array( 'facebook.com', 'icon-facebook', 'icon-facebook-f' ),
-            'instagram'   => array( 'instagram.com', 'icon-instagram' ),
-            'x'           => array( 'x.com', 'twitter.com', 'icon-twitter', 'icon-x-twitter' ),
-            'mastodon'    => array( 'mastodon.social', 'icon-mastodon' ),
-            'bluesky'     => array( 'bsky.app', 'icon-bluesky' ),
-            'youtube'     => array( 'youtube.com', 'youtu.be', 'icon-youtube' ),
-            'threads'     => array( 'threads.net', 'threads.com', 'icon-threads' ),
-            'discord'     => array( 'discord.com', 'discord.gg', 'icon-discord' ),
-            'rss'         => array( 'icon-rss', 'icon-square-rss' ),
+            'github'        => array( 'github.com', 'icon-github' ),
+            'gist'          => array( 'gist.github.com', 'icon-github-alt' ),
+            'linkedin'      => array( 'linkedin.com', 'icon-linkedin', 'icon-linkedin-in' ),
+            'facebook'      => array( 'facebook.com', 'icon-facebook', 'icon-facebook-f' ),
+            'instagram'     => array( 'instagram.com', 'icon-instagram' ),
+            'x'             => array( 'x.com', 'twitter.com', 'icon-twitter', 'icon-x-twitter' ),
+            'mastodon'      => array( 'mastodon.social', 'icon-mastodon' ),
+            'bluesky'       => array( 'bsky.app', 'icon-bluesky' ),
+            'youtube'       => array( 'youtube.com', 'youtu.be', 'icon-youtube' ),
+            'threads'       => array( 'threads.net', 'threads.com', 'icon-threads' ),
+            'discord'       => array( 'discord.com', 'discord.gg', 'icon-discord' ),
+            'reddit'        => array( 'reddit.com', 'icon-reddit', 'icon-reddit-alien' ),
+            'google'        => array( 'g.dev', 'developers.google.com', 'icon-google' ),
+            'wordpress'     => array( 'wordpress.org', 'profiles.wordpress.org', 'icon-wordpress', 'icon-wordpress-simple' ),
+            'flipboard'     => array( 'flipboard.com', 'icon-flipboard' ),
+            'stackoverflow' => array( 'stackoverflow.com', 'icon-stack-overflow' ),
+            'packagist'     => array( 'packagist.org', 'icon-php' ),
+            'docker'        => array( 'hub.docker.com', 'icon-docker' ),
+            'xda'           => array( 'xdaforums.com', 'xda-developers.com', 'icon-android' ),
+            'rss'           => array( 'icon-rss', 'icon-square-rss' ),
         );
 
         $name = 'link';

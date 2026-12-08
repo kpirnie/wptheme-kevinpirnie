@@ -694,10 +694,11 @@ a:hover {
     .article-sidebar {
         position: sticky;
         align-self: start;
-        inset-block-start: calc(var(--kp-header-height) + var(--kp-admin-bar-height) + 1rem);
-        max-height: calc(100dvh - var(--kp-header-height) - var(--kp-admin-bar-height) - 2rem);
-        overflow: auto;
-        padding: 0.25rem;
+        /* pin tall sidebars only once their bottom has scrolled into view */
+        inset-block-start: min(
+            calc(var(--kp-header-height) + var(--kp-admin-bar-height) + 1rem),
+            calc(100dvh - var(--kp-sidebar-height, 0px) - 1rem)
+        );
     }
 }
 

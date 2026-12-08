@@ -95,6 +95,7 @@
 {
     const header = document.querySelector('#site-top');
     const topButton = document.querySelector('#scroll-to-top');
+    const sidebars = document.querySelectorAll('.article-sidebar');
 
     if (header) {
         // keep the header in the layout when it pins to the viewport
@@ -107,18 +108,23 @@
             }
         };
 
-        // leave room for the header when jumping to a section or pinning a sidebar
-        const updateHeaderHeight = () => {
+        // measure the header and natural sidebar heights for their sticky offsets
+        const updateStickySizes = () => {
             document.documentElement.style.setProperty('--kp-header-height', header.offsetHeight + 'px');
+            sidebars.forEach((sidebar) => {
+                sidebar.style.setProperty('--kp-sidebar-height', sidebar.offsetHeight + 'px');
+            });
         };
 
         window.addEventListener('scroll', updateScrollControls, { passive: true });
         window.addEventListener('pageshow', updateScrollControls);
         if (typeof ResizeObserver === 'function') {
-            new ResizeObserver(updateHeaderHeight).observe(header);
+            const observer = new ResizeObserver(updateStickySizes);
+            observer.observe(header);
+            sidebars.forEach((sidebar) => observer.observe(sidebar));
         }
         updateScrollControls();
-        updateHeaderHeight();
+        updateStickySizes();
 
         topButton?.addEventListener('click', () => {
             const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
