@@ -1,3 +1,17 @@
+// Restore the deferred theme stylesheet without inline event handlers.
+document.querySelectorAll('link[data-kpt-deferred]').forEach((stylesheet) => {
+    const applyStyles = () => {
+        stylesheet.media = 'all';
+        stylesheet.removeAttribute('data-kpt-deferred');
+    };
+
+    if (stylesheet.sheet) {
+        applyStyles();
+    } else {
+        stylesheet.addEventListener('load', applyStyles, { once: true });
+    }
+});
+
 {
     // get the menu and its mobile control
     const navigation = document.querySelector('#primary-navigation');
