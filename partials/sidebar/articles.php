@@ -37,9 +37,14 @@ $tags = get_tags( array( 'orderby' => 'count', 'order' => 'DESC' ) );
     <?php if( $categories ) : ?>
         <section class="card">
             <h2><?php esc_html_e( 'Article Categories', 'kpt' ); ?></h2>
-            <ul class="article-taxonomy-links">
+            <ul class="article-taxonomy-links article-category-list">
                 <?php foreach( $categories as $category ) : ?>
-                    <li><a href="<?php echo esc_url( get_category_link( $category ) ); ?>"><?php echo esc_html( $category -> name ); ?></a></li>
+                    <li>
+                        <a href="<?php echo esc_url( get_category_link( $category ) ); ?>"<?php echo is_category( $category -> term_id ) ? ' aria-current="page"' : ''; ?>>
+                            <?php echo esc_html( $category -> name ); ?>
+                            <span><?php echo esc_html( number_format_i18n( $category -> count ) ); ?></span>
+                        </a>
+                    </li>
                 <?php endforeach; ?>
             </ul>
         </section>
