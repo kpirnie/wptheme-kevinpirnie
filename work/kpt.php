@@ -13,6 +13,9 @@
 // We don't want to allow direct access to this
 defined( 'ABSPATH' ) || die( 'No direct script access allowed' );
 
+// pull in our field framework
+use \KP\WPFieldFramework\Loader;
+
 if( ! class_exists( 'KPT' ) ) {
 
     /** 
@@ -56,6 +59,9 @@ if( ! class_exists( 'KPT' ) ) {
                 'footer'  => __( 'Footer Menu', 'kpt' ),
             ) );
 
+            // register the homepage hero settings
+            $this -> add_home_hero_settings( );
+
             // pull in the theme stylesheet
             add_action( 'wp_enqueue_scripts', function ( ) {
                 $version = wp_get_theme( ) -> get( 'Version' );
@@ -69,6 +75,68 @@ if( ! class_exists( 'KPT' ) ) {
                     wp_enqueue_style( 'kpt_utilities', get_template_directory_uri( ) . '/assets/css/theme.min.css', array( 'kpt_theme' ), $version );
                 }
             } );
+
+        }
+
+        /**
+         * home_hero_defaults
+         *
+         * Hold the default homepage hero copy.
+         *
+         * @since 8.4
+         * @access public
+         * @return array The default copy.
+        */
+        public static function home_hero_defaults( ) : array {
+
+            return array(
+                'eyebrow' => __( 'Development · WordPress · DevOps', 'kpt' ),
+                'heading' => __( 'Build. Secure.', 'kpt' ),
+                'accent'  => __( 'Deploy.', 'kpt' ),
+                'intro'   => __( 'Full-stack development, WordPress expertise, and infrastructure you can rely on. I build practical software, keep it running, and help others do the same.', 'kpt' ),
+            );
+
+        }
+
+        /**
+         * add_home_hero_settings
+         *
+         * Register the settings for the homepage hero.
+         *
+         * @since 8.4
+         * @access private
+        */
+        private function add_home_hero_settings( ) : void {
+
+            // fire up the framework and get our default copy
+            $framework = Loader::init( );
+            if( ! $framework ) {
+                return;
+            }
+            $defaults = self::home_hero_defaults( );
+
+            $framework -> addOptionsPage( array(
+                'option_key'  => 'kpt_home_hero',
+                'menu_slug'   => 'kpt-home-hero',
+                'page_title'  => __( 'Homepage Hero', 'kpt' ),
+                'menu_title'  => __( 'Homepage Hero', 'kpt' ),
+                'parent_slug' => 'themes.php',
+                'capability'  => 'manage_options',
+                'sections'    => array(
+                    'hero' => array(
+                        'title'  => __( 'Hero', 'kpt' ),
+                        'fields' => array(
+                            array( 'id' => 'eyebrow', 'type' => 'text', 'label' => __( 'Eyebrow', 'kpt' ), 'default' => $defaults['eyebrow'] ),
+                            array( 'id' => 'heading', 'type' => 'text', 'label' => __( 'Heading', 'kpt' ), 'default' => $defaults['heading'] ),
+                            array( 'id' => 'accent', 'type' => 'text', 'label' => __( 'Highlighted heading text', 'kpt' ), 'default' => $defaults['accent'] ),
+                            array( 'id' => 'intro', 'type' => 'textarea', 'label' => __( 'Introduction', 'kpt' ), 'default' => $defaults['intro'] ),
+                            array( 'id' => 'portrait', 'type' => 'image', 'label' => __( 'Portrait', 'kpt' ) ),
+                            array( 'id' => 'projects', 'type' => 'link', 'label' => __( 'Projects button', 'kpt' ) ),
+                            array( 'id' => 'contact', 'type' => 'link', 'label' => __( 'Contact button', 'kpt' ) ),
+                        ),
+                    ),
+                ),
+            ) );
 
         }
 

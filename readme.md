@@ -10,6 +10,10 @@ Personal WordPress theme for [kevinpirnie.com](https://kevinpirnie.com): a dark 
 ---
 
 
+## Homepage hero
+
+Set a static homepage under Settings → Reading. Use Appearance → Homepage Hero to edit the introduction, select a portrait from the Media Library, and set the Projects and Contact button destinations. Edit the rest of the homepage in the page editor.
+
 ## Styles
 
 WordPress loads the mobile-first base styles directly from `style.css`. Tailwind utilities are built from `assets/css/main.css` using the theme templates and scripts as sources.

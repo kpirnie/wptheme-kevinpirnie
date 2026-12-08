@@ -388,3 +388,86 @@ a:hover {
     color: var(--kp-muted);
     font-size: 0.875rem;
 }
+
+.home-hero {
+    display: grid;
+    align-items: center;
+    gap: 1.75rem;
+}
+
+.home-hero-eyebrow {
+    display: inline-block;
+    padding: 0.2rem 0.75rem;
+    border: 1px solid currentColor;
+    border-radius: 2rem;
+    color: var(--kp-orange);
+    font: 600 0.75rem / 1.5 ui-monospace, monospace;
+    text-transform: uppercase;
+}
+
+.home-hero h1 {
+    margin-block-end: 0.3em;
+    font-size: clamp(2.5rem, 5.25vw, 5.5rem);
+    letter-spacing: -0.05em;
+}
+
+.home-hero h1 span {
+    color: var(--kp-orange);
+}
+
+.home-hero-intro {
+    max-width: 46ch;
+    color: var(--kp-muted);
+    font-size: clamp(1rem, 1.6vw, 1.3rem);
+}
+
+.home-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    margin-block-start: 1.5rem;
+}
+
+.home-hero-button {
+    display: inline-block;
+    padding: 0.65rem 1.15rem;
+    border: 1px solid var(--kp-muted);
+    border-radius: 0.5rem;
+    color: var(--kp-text);
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.home-hero-button:hover {
+    text-decoration: underline;
+}
+
+.home-hero-primary {
+    border-color: var(--kp-orange);
+    background: var(--kp-orange);
+    color: var(--kp-navy);
+}
+
+.home-hero-portrait,
+.home-hero-placeholder {
+    justify-self: center;
+    width: min(85%, 28rem);
+}
+
+.home-hero-placeholder {
+    aspect-ratio: 1;
+    border: 1px solid var(--kp-border);
+    border-radius: 0.625rem;
+    background: var(--kp-surface);
+}
+
+@media (min-width: 52rem) {
+    .home-hero {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+
+    .home-hero-portrait,
+    .home-hero-placeholder {
+        width: 100%;
+    }
+}

@@ -17,11 +17,15 @@ get_header( );
 while( have_posts( ) ) :
     the_post( );
 
-    // pull the hero from the page itself
-    get_template_part( 'partials/content/hero', null, array(
-        'title'   => get_the_title( ),
-        'post_id' => get_the_ID( ),
-    ) );
+    // give the homepage its own introduction
+    if( is_front_page( ) && ! post_password_required( ) ) {
+        get_template_part( 'partials/content/home-hero' );
+    } else {
+        get_template_part( 'partials/content/hero', null, array(
+            'title'   => get_the_title( ),
+            'post_id' => get_the_ID( ),
+        ) );
+    }
     ?>
     <article id="page-<?php the_ID( ); ?>" <?php post_class( 'section article-content' ); ?>>
         <?php
