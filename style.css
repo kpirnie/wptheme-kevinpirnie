@@ -442,7 +442,7 @@ a:hover {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(90deg, #061222 0%, rgb(6 18 34 / 95%) 30%, rgb(6 18 34 / 35%) 100%);
+    background: linear-gradient(90deg, #061222 0%, rgb(6 18 34 / 95%) 30%, rgb(6 18 34 / 72%) 100%);
     content: '';
 }
 
@@ -894,7 +894,7 @@ pre {
 
 .home-hero-primary {
     border-color: #00c8f5;
-    background: linear-gradient(110deg, #00c8f5, #0767c9);
+    background: linear-gradient(110deg, #00c8f5, #54b7ff);
     color: #061222;
 }
 
@@ -957,5 +957,42 @@ pre {
 
     .article-listing .cards > .card:first-child {
         grid-column: 1 / -1;
+    }
+}
+
+.kpt-service {
+    flex-direction: column;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    border: 1px solid var(--kp-border);
+    border-radius: 0.625rem;
+    background: linear-gradient(135deg, #102a45, var(--kp-surface) 75%);
+}
+
+.kpt-service-content a,
+.kpt-application-card > a {
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.kpt-service-content a:hover,
+.kpt-application-card > a:hover {
+    text-decoration: underline;
+}
+
+@media (min-width: 64rem) {
+    .article-listing .cards > .card:first-child:has(.kpt-article-card-image img) {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        column-gap: 1.5rem;
+    }
+
+    .article-listing .cards > .card:first-child:has(.kpt-article-card-image img) .kpt-article-card-image {
+        grid-row: 1 / span 5;
+        aspect-ratio: auto;
+        margin: 0;
+    }
+
+    .article-listing .cards > .card:first-child:has(.kpt-article-card-image img) .kpt-article-more {
+        justify-self: start;
     }
 }
