@@ -1,0 +1,37 @@
+.cards {
+    display: grid;
+    gap: 1rem;
+}
+
+.card {
+    min-width: 0;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    border: 1px solid var(--kp-border);
+    border-radius: 0.625rem;
+    background: linear-gradient(135deg, #102a45, var(--kp-surface) 75%);
+}
+
+.card h2 {
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+}
+
+.card h2 a {
+    color: var(--kp-text);
+}
+
+.card time,
+.card p {
+    color: var(--kp-muted);
+}
+
+@media (min-width: 42rem) {
+    .cards {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+}
+
+@media (min-width: 64rem) {
+    .cards {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+}
