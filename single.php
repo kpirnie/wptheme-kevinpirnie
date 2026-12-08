@@ -26,7 +26,6 @@ while( have_posts( ) ) :
     $article = 'post' === get_post_type( );
     ?>
     <section class="section">
-        <?php get_template_part( 'partials/navigation/breadcrumbs' ); ?>
         <div<?php echo $article ? ' class="article-layout"' : ''; ?>>
             <article id="post-<?php the_ID( ); ?>" <?php post_class( 'article-content' ); ?>>
                 <?php if( $article ) : ?>
