@@ -119,7 +119,6 @@ a:hover {
     z-index: 20;
     inset-block-start: var(--kp-admin-bar-height);
     background: rgb(6 18 34 / 72%);
-    box-shadow: 0 1px var(--kp-border);
     backdrop-filter: blur(14px);
 }
 
@@ -1178,12 +1177,32 @@ pre {
     background: var(--kp-navy);
 }
 
-/* Place the decorative wave above the footer on every page. */
+/* Layer the decorative wave behind the bottom of the page content. */
+#content {
+    position: relative;
+    isolation: isolate;
+    flex: 1 0 auto;
+}
+
 .site-bottom-wave {
-    height: clamp(5rem, 12vw, 11rem);
-    margin-block-start: auto;
+    position: absolute;
+    z-index: -1;
+    inset-block-end: 0;
+    inset-inline-start: 50%;
+    width: 100vw;
+    max-width: 100cqw;
+    height: clamp(8rem, 19vw, 20rem);
+    transform: translateX(-50%);
     background: url("assets/images/cta-wave.svg") center bottom / 100% 100% no-repeat;
     pointer-events: none;
+}
+
+body {
+    container-type: inline-size;
+}
+
+#content .kpt-cta:last-child .kpt-cta-inner {
+    background-color: rgb(10 27 48 / 65%);
 }
 
 body {
@@ -1196,8 +1215,11 @@ body {
     width: 100%;
 }
 
-.site-footer-secondary {
+.site-footer-widgets + .site-footer-secondary {
     border-top: 1px solid var(--kp-border);
+}
+
+.site-footer-secondary {
     background: #040d19;
 }
 
