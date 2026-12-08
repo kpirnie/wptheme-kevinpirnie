@@ -1,0 +1,41 @@
+{
+    "apiVersion": 3,
+    "name": "kpt/services-block",
+    "title": "Services",
+    "description": "Show a list of published services.",
+    "category": "widgets",
+    "icon": "admin-tools",
+    "textdomain": "kpt",
+    "attributes": {
+        "heading": {
+            "type": "string",
+            "default": "How I can help."
+        },
+        "count": {
+            "type": "integer",
+            "default": 3
+        },
+        "orderBy": {
+            "type": "string",
+            "enum": [
+                "menu_order",
+                "date"
+            ],
+            "default": "menu_order"
+        },
+        "anchor": {
+            "type": "string"
+        }
+    },
+    "supports": {
+        "align": [
+            "wide",
+            "full"
+        ],
+        "anchor": true,
+        "html": false
+    },
+    "editorScript": "file:./editor.js",
+    "style": "file:./style.css",
+    "render": "file:./render.php"
+}

@@ -66,6 +66,10 @@ if( ! class_exists( 'KPT' ) ) {
             require_once KPT_PATH . 'work/inc/theme-applications.php';
             ( new KPT_Applications( ) ) -> init( );
 
+            // fire up services and their block
+            require_once KPT_PATH . 'work/inc/theme-services.php';
+            ( new KPT_Services( ) ) -> init( );
+
             // pull in the theme stylesheet
             add_action( 'wp_enqueue_scripts', function ( ) {
                 $version = wp_get_theme( ) -> get( 'Version' );

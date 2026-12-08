@@ -20,6 +20,12 @@ Create applications in WordPress under Applications. Use the excerpt for the car
 
 Add the Applications block to a page and choose its heading, count, order, and optional projects link in the block settings.
 
+## Services
+
+Create services under Services. Use the excerpt for the summary, and Service Options for the icon and optional detail link. Set Order to control the sequence.
+
+Add the Services block to any page and choose its heading, count, and order in the block settings.
+
 ## Styles
 
 WordPress loads the mobile-first base styles directly from `style.css`. Tailwind utilities are built from `assets/css/main.css` using the theme templates and scripts as sources.
