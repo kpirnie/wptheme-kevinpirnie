@@ -28,8 +28,36 @@ if( ! class_exists( 'KPT' ) ) {
     */
     class KPT {
 
-        // fire us up
-        public function __construct( ) {}
+        /**
+         * init
+         *
+         * Initialize the theme supports, menus, and assets.
+         *
+         * @since 8.4
+         * @access public
+         */
+        public function init( ) : void {
+
+            // toss in our supports
+            add_theme_support( 'title-tag' );
+            add_theme_support( 'post-thumbnails' );
+            add_theme_support( 'custom-logo' );
+            add_theme_support( 'responsive-embeds' );
+            add_theme_support( 'align-wide' );
+            add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'script', 'style' ) );
+
+            // keep the existing menu locations
+            register_nav_menus( array(
+                'primary' => __( 'Primary Menu', 'kpt' ),
+                'footer'  => __( 'Footer Menu', 'kpt' ),
+            ) );
+
+            // pull in the theme stylesheet
+            add_action( 'wp_enqueue_scripts', function ( ) {
+                wp_enqueue_style( 'kpt_theme', get_stylesheet_uri( ), array( ), wp_get_theme( ) -> get( 'Version' ) );
+            } );
+
+        }
 
     }
 
