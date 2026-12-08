@@ -50,12 +50,12 @@ class KPT_Critical_CSS {
         $customizer -> add_section( 'kpt_critical_css', array(
             'title'       => __( 'Critical CSS', 'kpt' ),
             'description' => __( 'Inline above-the-fold CSS and defer the compiled theme stylesheet. Disable if layout shifts occur.', 'kpt' ),
-            'capability'  => 'unfiltered_css',
+            'capability'  => 'edit_css',
         ) );
 
         $customizer -> add_setting( 'kpt_critical_css_enabled', array(
             'default'           => false,
-            'capability'        => 'unfiltered_css',
+            'capability'        => 'edit_css',
             'sanitize_callback' => 'rest_sanitize_boolean',
             'transport'         => 'refresh',
         ) );
@@ -68,7 +68,7 @@ class KPT_Critical_CSS {
 
         $customizer -> add_setting( 'kpt_critical_css_content', array(
             'default'           => '',
-            'capability'        => 'unfiltered_css',
+            'capability'        => 'edit_css',
             'sanitize_callback' => array( $this, 'sanitize_css' ),
             'validate_callback' => array( $this, 'validate_css' ),
             'transport'         => 'refresh',
