@@ -94,6 +94,10 @@ if( ! class_exists( 'KPT' ) ) {
             require_once KPT_PATH . 'work/inc/theme-cta.php';
             ( new KPT_CTA( ) ) -> init( );
 
+            // fire up the cookie consent controls
+            require_once KPT_PATH . 'work/inc/theme-cookie-consent.php';
+            ( new KPT_Cookie_Consent( ) ) -> init( );
+
             // pull in the theme stylesheet
             add_action( 'wp_enqueue_scripts', function ( ) {
                 $version = wp_get_theme( ) -> get( 'Version' );

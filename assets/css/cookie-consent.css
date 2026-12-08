@@ -1,0 +1,64 @@
+html:has(.kpt-cookie-dialog[open]) {
+    overflow: hidden;
+}
+
+.kpt-cookie-dialog {
+    width: min(40rem, calc(100% - 1.5rem));
+    max-height: calc(100dvh - 1.5rem);
+    padding: clamp(1rem, 4vw, 2rem);
+    border: 1px solid var(--kp-border);
+    border-radius: 0.625rem;
+    background: var(--kp-surface);
+    color: var(--kp-text);
+    overflow-wrap: anywhere;
+}
+
+.kpt-cookie-dialog::backdrop {
+    background: rgb(0 0 0 / 72%);
+}
+
+#kp-cookie-notice {
+    margin-block: auto 0.75rem;
+}
+
+.kpt-cookie-policy {
+    width: min(52rem, calc(100% - 1.5rem));
+}
+
+.kpt-cookie-policy header,
+.kpt-cookie-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.kpt-cookie-policy header {
+    justify-content: space-between;
+    margin-block-end: 1rem;
+}
+
+.kpt-cookie-policy header h2 {
+    margin: 0;
+}
+
+.kpt-cookie-actions {
+    justify-content: flex-end;
+}
+
+.kpt-cookie-dialog button {
+    padding: 0.625rem 1rem;
+    border: 1px solid var(--kp-border);
+    border-radius: 0.375rem;
+    background: var(--kp-navy);
+    color: var(--kp-text);
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+#kp-cookie-accept {
+    border-color: var(--kp-orange);
+    background: var(--kp-orange);
+    color: var(--kp-navy);
+}

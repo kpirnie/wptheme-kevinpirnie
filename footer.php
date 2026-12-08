@@ -35,6 +35,7 @@ defined( 'ABSPATH' ) || die( 'No direct script access allowed' );
     </div>
     <?php the_privacy_policy_link( ); ?>
 </footer>
+<?php get_template_part( 'partials/content/cookie' ); ?>
 <?php wp_footer( ); ?>
 </body>
 </html>
