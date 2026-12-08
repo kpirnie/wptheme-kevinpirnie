@@ -23,7 +23,7 @@ defined( 'ABSPATH' ) || die( 'No direct script access allowed' );
 <body <?php body_class( ); ?>>
 <?php wp_body_open( ); ?>
 <a class="screen-reader-text" href="#content"><?php esc_html_e( 'Skip to content', 'kpt' ); ?></a>
-<header class="site-header shell">
+<header id="site-top" class="site-header shell" tabindex="-1">
     <?php if( has_custom_logo( ) ) : ?>
         <?php the_custom_logo( ); ?>
     <?php else : ?>

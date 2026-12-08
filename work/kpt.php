@@ -98,6 +98,12 @@ if( ! class_exists( 'KPT' ) ) {
             require_once KPT_PATH . 'work/inc/theme-cookie-consent.php';
             ( new KPT_Cookie_Consent( ) ) -> init( );
 
+            // fire up the existing footer widgets and shortcodes
+            require_once KPT_PATH . 'work/inc/theme-widgets.php';
+            require_once KPT_PATH . 'work/inc/theme-shortcodes.php';
+            ( new KPT_Widgets( ) ) -> add_sidebars( );
+            ( new KPT_Shortcodes( ) ) -> add_shortcodes( );
+
             // pull in the theme stylesheet
             add_action( 'wp_enqueue_scripts', function ( ) {
                 $version = wp_get_theme( ) -> get( 'Version' );

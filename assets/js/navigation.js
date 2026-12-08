@@ -71,3 +71,26 @@
         });
     }
 }
+
+{
+    // show the button once the visitor has scrolled past the top
+    const topButton = document.querySelector('#scroll-to-top');
+    const header = document.querySelector('#site-top');
+
+    if (topButton && header) {
+        const updateButton = () => {
+            topButton.hidden = window.scrollY <= 300;
+        };
+
+        window.addEventListener('scroll', updateButton, { passive: true });
+        window.addEventListener('pageshow', updateButton);
+        updateButton();
+
+        topButton.addEventListener('click', () => {
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            header.focus({ preventScroll: true });
+            window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+        });
+    }
+}
