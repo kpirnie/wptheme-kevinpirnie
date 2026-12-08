@@ -37,7 +37,6 @@ while( have_posts( ) ) :
     ) );
     ?>
     <section class="section">
-        <?php get_template_part( 'partials/navigation/breadcrumbs' ); ?>
         <div class="portfolio-detail">
             <article id="post-<?php echo esc_attr( $project_id ); ?>" <?php post_class( 'article-content' ); ?>>
                 <?php
