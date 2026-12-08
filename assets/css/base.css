@@ -55,11 +55,7 @@ ol {
 
 a {
     color: var(--kp-orange);
-    text-underline-offset: 0.2em;
-}
-
-a:hover {
-    text-decoration-thickness: 0.14em;
+    text-decoration: none;
 }
 
 :focus-visible {
