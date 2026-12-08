@@ -1285,3 +1285,17 @@ body {
     text-align: end;
     overflow-wrap: anywhere;
 }
+
+.article-byline > :is(time, span),
+.kpt-article-card-meta time {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.kpt-meta-icon {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    color: var(--kp-orange);
+}
