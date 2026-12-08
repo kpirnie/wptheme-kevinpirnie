@@ -35,4 +35,7 @@ $image = $post_id && ! post_password_required( $post_id ) ? get_the_post_thumbna
             </h2>
         <?php endif; ?>
     </div>
+    <?php if( ! is_front_page( ) ) : ?>
+        <?php get_template_part( 'partials/navigation/breadcrumbs' ); ?>
+    <?php endif; ?>
 </header>
