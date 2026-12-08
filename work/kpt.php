@@ -105,6 +105,10 @@ if( ! class_exists( 'KPT' ) ) {
             ( new KPT_Widgets( ) ) -> add_sidebars( );
             ( new KPT_Shortcodes( ) ) -> add_shortcodes( );
 
+            // fire up the optional critical CSS controls
+            require_once KPT_PATH . 'work/inc/theme-critical-css.php';
+            ( new KPT_Critical_CSS( ) ) -> init( );
+
             // pull in the theme stylesheet
             add_action( 'wp_enqueue_scripts', function ( ) {
                 // load the compiled theme stylesheet, or the authored rules before a build
