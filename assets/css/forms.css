@@ -1,0 +1,36 @@
+.kpt-search-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.kpt-search-form input[type="search"] {
+    flex: 1 1 8rem;
+    min-width: 0;
+    padding: 0.45rem 0.65rem;
+    border: 1px solid var(--kp-border);
+    border-radius: 0.375rem;
+    background: var(--kp-navy);
+    color: var(--kp-text);
+    font: inherit;
+}
+
+.kpt-search-form button {
+    padding: 0.45rem 0.75rem;
+    border: 1px solid var(--kp-orange);
+    border-radius: 0.375rem;
+    background: var(--kp-orange);
+    color: var(--kp-navy);
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.kpt-not-found {
+    text-align: center;
+}
+
+.kpt-not-found .kpt-search-form {
+    max-width: 28rem;
+    margin-inline: auto;
+}
