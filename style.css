@@ -1247,3 +1247,20 @@ body {
         max-height: 48dvh;
     }
 }
+
+/* Keep the breadcrumb trail inside the inner-page hero. */
+.compact-hero {
+    grid-template-rows: 1fr auto;
+}
+
+.compact-hero .site-breadcrumbs {
+    justify-self: end;
+    align-self: end;
+    max-width: 100%;
+    margin: 0;
+    padding-block: 0.5rem 0.75rem;
+    color: var(--kp-muted);
+    font-size: 0.875rem;
+    text-align: end;
+    overflow-wrap: anywhere;
+}
