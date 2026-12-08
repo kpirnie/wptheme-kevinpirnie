@@ -14,7 +14,10 @@ defined( 'ABSPATH' ) || die( 'No direct script access allowed' );
 
 ?>
 <section class="section">
-    <h1><?php echo esc_html( is_archive( ) ? get_the_archive_title( ) : __( 'Articles', 'kpt' ) ); ?></h1>
+    <?php if( is_404( ) ) : ?>
+        <h1><?php esc_html_e( 'Page not found', 'kpt' ); ?></h1>
+        <?php get_search_form( ); ?>
+    <?php endif; ?>
     <?php if( have_posts( ) ) : ?>
         <div class="cards">
             <?php while( have_posts( ) ) : the_post( ); ?>

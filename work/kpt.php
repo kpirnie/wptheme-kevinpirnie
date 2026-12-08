@@ -41,6 +41,7 @@ if( ! class_exists( 'KPT' ) ) {
             // toss in our supports
             add_theme_support( 'title-tag' );
             add_theme_support( 'post-thumbnails' );
+            add_image_size( 'hero', 1920, 350, true );
             add_theme_support( 'custom-logo' );
             add_theme_support( 'responsive-embeds' );
             add_theme_support( 'align-wide' );
