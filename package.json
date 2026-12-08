@@ -3,7 +3,8 @@
     "version": "2.0.0",
     "scripts": {
         "build:tw": "tailwindcss -i ./assets/css/main.css -o ./assets/css/theme.min.css --minify",
-        "build": "npm run build:tw"
+        "build:critical": "tailwindcss -i ./assets/css/critical.css -o ./assets/css/critical.min.css --minify",
+        "build": "npm run build:tw && npm run build:critical"
     },
     "devDependencies": {
         "@tailwindcss/cli": "^4",
