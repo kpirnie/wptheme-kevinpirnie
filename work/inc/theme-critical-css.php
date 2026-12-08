@@ -19,6 +19,9 @@ defined( 'ABSPATH' ) || die( 'No direct script access allowed' );
 */
 class KPT_Critical_CSS {
 
+    // only defer the compiled theme stylesheet after critical CSS is queued
+    private bool $defer_theme = false;
+
     /**
      * init
      *
@@ -30,6 +33,7 @@ class KPT_Critical_CSS {
 
         add_action( 'customize_register', array( $this, 'register_settings' ) );
         add_action( 'wp_enqueue_scripts', array( $this, 'enqueue' ), 5 );
+        add_filter( 'style_loader_tag', array( $this, 'defer_stylesheet' ), 10, 4 );
 
     }
 
@@ -45,7 +49,7 @@ class KPT_Critical_CSS {
 
         $customizer -> add_section( 'kpt_critical_css', array(
             'title'       => __( 'Critical CSS', 'kpt' ),
-            'description' => __( 'Optional inline CSS for above-the-fold content. The main theme stylesheet remains loaded.', 'kpt' ),
+            'description' => __( 'Inline above-the-fold CSS and defer the compiled theme stylesheet. Disable if layout shifts occur.', 'kpt' ),
             'capability'  => 'unfiltered_css',
         ) );
 
@@ -73,7 +77,7 @@ class KPT_Critical_CSS {
         $customizer -> add_control( new WP_Customize_Code_Editor_Control( $customizer, 'kpt_critical_css_content', array(
             'section'     => 'kpt_critical_css',
             'label'       => __( 'Critical CSS', 'kpt' ),
-            'description' => __( 'Enter CSS only, without style tags.', 'kpt' ),
+            'description' => __( 'Leave empty to use the maintained theme CSS automatically. Enter CSS only, without style tags, to override the defaults.', 'kpt' ),
             'code_type'   => 'text/css',
         ) ) );
 
@@ -113,6 +117,38 @@ class KPT_Critical_CSS {
     }
 
     /**
+     * default_css
+     *
+     * Assemble critical rules directly from the authored modules.
+     *
+     * @return string The default critical CSS.
+     */
+    public function default_css( ) : string {
+
+        $modules = array( 'base', 'layout', 'header', 'heroes', 'buttons', 'cards', 'article-layout', 'portfolio', 'icons' );
+        $css = array( );
+
+        foreach( $modules as $module ) {
+            $path = KPT_PATH . 'assets/css/' . $module . '.css';
+            if( ! is_readable( $path ) ) {
+                return '';
+            }
+
+            $source = file_get_contents( $path );
+            if( false === $source || '' === trim( $source ) ) {
+                return '';
+            }
+
+            $css[] = $source;
+        }
+
+        // inline CSS resolves relative URLs against the current page, not the source file
+        $images = esc_url_raw( get_template_directory_uri( ) . '/assets/images/' );
+        return $this -> sanitize_css( str_replace( 'url("../images/', 'url("' . $images, implode( "\n", $css ) ) ) );
+
+    }
+
+    /**
      * enqueue
      *
      * Output critical CSS before the main theme stylesheet.
@@ -125,14 +161,54 @@ class KPT_Critical_CSS {
             return;
         }
 
-        $css = $this -> sanitize_css( get_theme_mod( 'kpt_critical_css_content', '' ) );
+        // keep normal loading if a compiled stylesheet is unavailable
+        if( ! is_file( KPT_PATH . 'assets/css/theme.min.css' ) || ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
+            return;
+        }
+
+        $saved = get_theme_mod( 'kpt_critical_css_content', '' );
+        $css = is_string( $saved ) && '' === trim( $saved ) ? $this -> default_css( ) : $this -> sanitize_css( $saved );
         if( '' === $css ) {
             return;
         }
 
         wp_register_style( 'kpt_critical_css', false, array( ), null );
         wp_enqueue_style( 'kpt_critical_css' );
-        wp_add_inline_style( 'kpt_critical_css', $css );
+        $this -> defer_theme = wp_add_inline_style( 'kpt_critical_css', $css );
+
+    }
+
+    /**
+     * defer_stylesheet
+     *
+     * Defer only the compiled theme CSS, with a no-JavaScript fallback.
+     *
+     * @param string $html The stylesheet tag.
+     * @param string $handle The stylesheet handle.
+     * @param string $href The stylesheet URL.
+     * @param string $media The stylesheet media.
+     * @return string
+     */
+    public function defer_stylesheet( string $html, string $handle, string $href, string $media ) : string {
+
+        if( ! $this -> defer_theme || 'kpt_theme' !== $handle || 'all' !== $media ) {
+            return $html;
+        }
+
+        $tag = new WP_HTML_Tag_Processor( $html );
+        if( ! $tag -> next_tag( 'link' ) ) {
+            return $html;
+        }
+
+        $tag -> set_attribute( 'media', 'print' );
+        $tag -> set_attribute( 'data-kpt-deferred', 'true' );
+
+        $fallback = new WP_HTML_Tag_Processor( $html );
+        if( $fallback -> next_tag( 'link' ) ) {
+            $fallback -> remove_attribute( 'id' );
+        }
+
+        return $tag -> get_updated_html( ) . '<noscript>' . $fallback -> get_updated_html( ) . '</noscript>';
 
     }
 
