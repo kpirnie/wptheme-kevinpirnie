@@ -171,6 +171,7 @@
 }
 
 .article-listing .kpt-article-more {
+    align-self: end;
     margin-block-start: auto;
     padding: 0.45rem 0.8rem;
     border: 1px solid var(--kp-border);
