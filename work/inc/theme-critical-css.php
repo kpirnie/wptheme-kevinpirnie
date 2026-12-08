@@ -144,7 +144,7 @@ class KPT_Critical_CSS {
 
         // inline CSS resolves relative URLs against the current page, not the source file
         $images = esc_url_raw( get_template_directory_uri( ) . '/assets/images/' );
-        return $this -> sanitize_css( str_replace( 'url("../images/', 'url("' . $images, implode( "\n", $css ) ) ) );
+        return $this -> sanitize_css( str_replace( 'url("../images/', 'url("' . $images, implode( "\n", $css ) ) );
 
     }
 
