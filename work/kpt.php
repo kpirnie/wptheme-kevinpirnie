@@ -73,6 +73,10 @@ if( ! class_exists( 'KPT' ) ) {
             require_once KPT_PATH . 'work/inc/theme-services.php';
             ( new KPT_Services( ) ) -> init( );
 
+            // fire up the existing portfolio and its block
+            require_once KPT_PATH . 'work/inc/theme-portfolio.php';
+            ( new KPT_Portfolio( ) ) -> init( );
+
             // pull in the theme stylesheet
             add_action( 'wp_enqueue_scripts', function ( ) {
                 $version = wp_get_theme( ) -> get( 'Version' );

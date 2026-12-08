@@ -1,0 +1,33 @@
+{
+    "apiVersion": 3,
+    "name": "kpt/portfolio-block",
+    "title": "Portfolio Slideshow",
+    "description": "Show a featured portfolio project with a grid of other projects.",
+    "category": "widgets",
+    "icon": "images-alt2",
+    "textdomain": "kpt",
+    "attributes": {
+        "imageSize": {
+            "type": "string"
+        },
+        "featuredImageSize": {
+            "type": "string",
+            "default": "portfolio-featured"
+        },
+        "gridImageSize": {
+            "type": "string",
+            "default": "portfolio-grid"
+        },
+        "anchor": {
+            "type": "string"
+        }
+    },
+    "supports": {
+        "align": ["wide", "full"],
+        "anchor": true,
+        "html": false
+    },
+    "editorScript": "file:./editor.js",
+    "style": "file:./style.css",
+    "render": "file:./render.php"
+}
