@@ -119,32 +119,25 @@ class KPT_Critical_CSS {
     /**
      * default_css
      *
-     * Assemble critical rules directly from the authored modules.
+     * Read the minified critical CSS from the build.
      *
      * @return string The default critical CSS.
      */
     public function default_css( ) : string {
 
-        $modules = array( 'base', 'layout', 'header', 'heroes', 'buttons', 'cards', 'article-layout', 'portfolio', 'icons' );
-        $css = array( );
+        $path = KPT_PATH . 'assets/css/critical.min.css';
+        if( ! is_readable( $path ) ) {
+            return '';
+        }
 
-        foreach( $modules as $module ) {
-            $path = KPT_PATH . 'assets/css/' . $module . '.css';
-            if( ! is_readable( $path ) ) {
-                return '';
-            }
-
-            $source = file_get_contents( $path );
-            if( false === $source || '' === trim( $source ) ) {
-                return '';
-            }
-
-            $css[] = $source;
+        $css = file_get_contents( $path );
+        if( false === $css || '' === trim( $css ) ) {
+            return '';
         }
 
         // inline CSS resolves relative URLs against the current page, not the source file
         $images = esc_url_raw( get_template_directory_uri( ) . '/assets/images/' );
-        return $this -> sanitize_css( str_replace( 'url("../images/', 'url("' . $images, implode( "\n", $css ) ) );
+        return $this -> sanitize_css( str_replace( array( 'url("../images/', "url('../images/", 'url(../images/' ), array( 'url("' . $images, "url('" . $images, 'url(' . $images ), $css ) );
 
     }
 
