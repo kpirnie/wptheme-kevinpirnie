@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main
+      - 'v[0-9]+'
+      - 'v[0-9]+.[0-9]+'
+      - 'v[0-9]+.[0-9]+.[0-9]+'
 
 jobs:
   release:
@@ -22,6 +25,16 @@ jobs:
           [ -n "$VERSION" ] || { echo "No Version in style.css"; exit 1; }
           echo "VERSION=$VERSION" >> $GITHUB_OUTPUT
 
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Build theme assets
+        run: |
+          npm install
+          npm run build
+
       - name: Build release zip
         run: |
           # Create a clean staging directory using the theme slug
@@ -33,6 +46,8 @@ jobs:
             --exclude='.github' \
             --exclude='.gitignore' \
             --exclude='dist' \
+            --exclude='node_modules' \
+            --exclude='package-lock.json' \
             --exclude='composer.json' \
             --exclude='esbuild.config.js' \
             --exclude='package.json' \
@@ -47,11 +62,17 @@ jobs:
           # Remove any existing release and tag for this version
           gh release delete "v${{ steps.version.outputs.VERSION }}" --cleanup-tag -y || true
 
+          # Keep maintenance branch releases from replacing the latest main release
+          LATEST=()
+          if [ "$GITHUB_REF_NAME" != main ]; then
+            LATEST+=(--latest=false)
+          fi
+
           # Create the release against this commit
           gh release create "v${{ steps.version.outputs.VERSION }}" \
             "wptheme-kevinpirnie-${{ steps.version.outputs.VERSION }}.zip" \
             --target "$GITHUB_SHA" \
             --title "v${{ steps.version.outputs.VERSION }}" \
-            --generate-notes
+            --generate-notes "${LATEST[@]}"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
