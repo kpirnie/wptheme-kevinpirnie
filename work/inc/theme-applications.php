@@ -46,6 +46,13 @@ class KPT_Applications {
                 'post_types' => array( 'kpt_application' ),
                 'context'    => 'side',
                 'fields'     => array(
+                    array(
+                        'id'          => 'application_sprite_icon',
+                        'type'        => 'select',
+                        'label'       => __( 'Sprite Icon', 'kpt' ),
+                        'placeholder' => __( 'Use Media Library image', 'kpt' ),
+                        'options'     => KPT_Icons::choices( ),
+                    ),
                     array( 'id' => 'application_logo', 'type' => 'image', 'label' => __( 'Product Logo', 'kpt' ) ),
                     array( 'id' => 'application_link', 'type' => 'link', 'label' => __( 'Product Link', 'kpt' ) ),
                 ),

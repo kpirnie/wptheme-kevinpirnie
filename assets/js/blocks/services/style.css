@@ -20,7 +20,11 @@
     background: var(--kp-surface, #111e31);
 }
 
-.kpt-service-icon img {
+.kpt-service-icon .kpt-sprite-icon {
+    color: var(--kp-orange, #fd6a4f);
+}
+
+.kpt-service-icon :is(img, .kpt-sprite-icon) {
     display: block;
     width: 100%;
     height: 100%;

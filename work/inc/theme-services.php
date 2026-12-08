@@ -46,6 +46,13 @@ class KPT_Services {
                 'post_types' => array( 'kpt_service' ),
                 'context'    => 'side',
                 'fields'     => array(
+                    array(
+                        'id'          => 'service_sprite_icon',
+                        'type'        => 'select',
+                        'label'       => __( 'Sprite Icon', 'kpt' ),
+                        'placeholder' => __( 'Use Media Library image', 'kpt' ),
+                        'options'     => KPT_Icons::choices( ),
+                    ),
                     array( 'id' => 'service_icon', 'type' => 'image', 'label' => __( 'Service Icon', 'kpt' ) ),
                     array( 'id' => 'service_link', 'type' => 'link', 'label' => __( 'Service Link', 'kpt' ) ),
                 ),

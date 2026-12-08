@@ -62,6 +62,9 @@ if( ! class_exists( 'KPT' ) ) {
             // register the homepage hero settings
             $this -> add_home_hero_settings( );
 
+            // pull in the shared sprite icons
+            require_once KPT_PATH . 'work/inc/theme-icons.php';
+
             // fire up applications and their block
             require_once KPT_PATH . 'work/inc/theme-applications.php';
             ( new KPT_Applications( ) ) -> init( );
