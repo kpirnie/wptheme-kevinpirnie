@@ -98,10 +98,9 @@
     const sidebars = document.querySelectorAll('.article-sidebar');
 
     if (header) {
-        // keep the header in the layout when it pins to the viewport
+        // update the scroll-to-top control independently of the sticky header
         const updateScrollControls = () => {
             const offset = window.scrollY;
-            header.classList.toggle('is-pinned', offset >= 150);
 
             if (topButton) {
                 topButton.hidden = offset <= 300;
