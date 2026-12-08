@@ -1,0 +1,115 @@
+.site-footer-meta,
+.site-footer-brand {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 2rem;
+    padding-block: 1.25rem;
+}
+
+.footer-navigation ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.footer-navigation a {
+    display: inline-block;
+    padding-block: 0.25rem;
+    color: var(--kp-text);
+    text-decoration: none;
+}
+
+.footer-navigation a:hover {
+    color: var(--kp-orange);
+}
+
+.footer-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+}
+
+.site-footer {
+    border-top: 1px solid var(--kp-border);
+    color: var(--kp-muted);
+    font-size: 0.875rem;
+}
+
+.site-footer-brand {
+    gap: 0.75rem;
+    padding: 0;
+}
+
+.site-footer-brand img {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.375rem;
+}
+
+.site-footer-meta p {
+    margin: 0;
+}
+
+.site-footer-widgets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1.5rem;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--kp-border);
+}
+
+.site-footer-column .widget + .widget {
+    margin-block-start: 1rem;
+}
+
+.site-footer-column .widget-title {
+    font-size: 1.15rem;
+}
+
+@media (min-width: 64rem) {
+    .footer-navigation {
+            margin-inline-start: auto;
+        }
+}
+
+.site-footer {
+    background: var(--kp-navy);
+}
+
+.site-bottom-wave {
+    position: absolute;
+    z-index: -1;
+    inset-block-end: 0;
+    inset-inline-start: 50%;
+    width: 100vw;
+    max-width: 100cqw;
+    height: clamp(8rem, 19vw, 20rem);
+    transform: translateX(-50%);
+    background: url("../images/cta-wave.svg") center bottom / 100% 100% no-repeat;
+    pointer-events: none;
+}
+
+.site-footer {
+    width: 100%;
+}
+
+.site-footer-widgets + .site-footer-secondary {
+    border-top: 1px solid var(--kp-border);
+}
+
+.site-footer-secondary {
+    background: #040d19;
+}
+
+.site-footer-meta {
+    justify-content: space-between;
+    padding-block: 0.8rem;
+}
+
+.site-footer-widgets {
+    border-bottom: 0;
+}
