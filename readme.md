@@ -14,6 +14,12 @@ Personal WordPress theme for [kevinpirnie.com](https://kevinpirnie.com): a dark 
 
 Set a static homepage under Settings → Reading. Use Appearance → Homepage Hero to edit the introduction, select a portrait from the Media Library, and set the Projects and Contact button destinations. Edit the rest of the homepage in the page editor.
 
+## Applications
+
+Create applications in WordPress under Applications. Use the excerpt for the card description, Featured Image for the screenshot, and Application Options for the product logo and link. Set Order to control the sequence.
+
+Add the Applications block to a page and choose its heading, count, order, and optional projects link in the block settings.
+
 ## Styles
 
 WordPress loads the mobile-first base styles directly from `style.css`. Tailwind utilities are built from `assets/css/main.css` using the theme templates and scripts as sources.

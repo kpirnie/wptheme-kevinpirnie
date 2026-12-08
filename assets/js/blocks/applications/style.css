@@ -1,0 +1,88 @@
+.kpt-applications-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-block-end: 1rem;
+}
+
+.kpt-applications-header h2,
+.kpt-application-title :is(h2, h3) {
+    margin: 0;
+}
+
+.kpt-application-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.kpt-application-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: start;
+    gap: 0.75rem;
+    padding: 0.875rem;
+    border: 1px solid var(--kp-border, #364b63);
+    border-radius: 0.625rem;
+    background: var(--kp-surface, #111e31);
+    color: var(--kp-text, #f5f7ff);
+}
+
+.kpt-application-screenshot {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid var(--kp-border, #364b63);
+    border-radius: 0.375rem;
+    background: var(--kp-navy, #0c1627);
+}
+
+.kpt-application-screenshot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+
+.kpt-application-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.kpt-application-title img {
+    width: 1.75rem;
+    height: 1.75rem;
+    flex: none;
+    object-fit: contain;
+}
+
+.kpt-application-title :is(h2, h3) {
+    overflow-wrap: anywhere;
+    font-size: 1.1rem;
+}
+
+.kpt-application-card p {
+    margin: 0;
+    color: var(--kp-muted, #bdc9db);
+}
+
+.kpt-application-card > a {
+    margin-block-start: auto;
+    color: var(--kp-orange, #fd6a4f);
+}
+
+@media (min-width: 42rem) {
+    .kpt-application-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 64rem) {
+    .kpt-application-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}

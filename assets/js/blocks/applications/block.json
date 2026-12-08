@@ -1,0 +1,43 @@
+{
+    "apiVersion": 3,
+    "name": "kpt/applications-block",
+    "title": "Applications",
+    "description": "Show a grid of published applications.",
+    "category": "widgets",
+    "icon": "screenoptions",
+    "textdomain": "kpt",
+    "attributes": {
+        "heading": {
+            "type": "string",
+            "default": "Applications I’ve built."
+        },
+        "count": {
+            "type": "integer",
+            "default": 4
+        },
+        "orderBy": {
+            "type": "string",
+            "enum": ["menu_order", "date"],
+            "default": "menu_order"
+        },
+        "linkUrl": {
+            "type": "string",
+            "default": ""
+        },
+        "linkLabel": {
+            "type": "string",
+            "default": "View All Projects"
+        },
+        "anchor": {
+            "type": "string"
+        }
+    },
+    "supports": {
+        "align": ["wide", "full"],
+        "anchor": true,
+        "html": false
+    },
+    "editorScript": "file:./editor.js",
+    "style": "file:./style.css",
+    "render": "file:./render.php"
+}

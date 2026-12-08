@@ -62,6 +62,10 @@ if( ! class_exists( 'KPT' ) ) {
             // register the homepage hero settings
             $this -> add_home_hero_settings( );
 
+            // fire up applications and their block
+            require_once KPT_PATH . 'work/inc/theme-applications.php';
+            ( new KPT_Applications( ) ) -> init( );
+
             // pull in the theme stylesheet
             add_action( 'wp_enqueue_scripts', function ( ) {
                 $version = wp_get_theme( ) -> get( 'Version' );
