@@ -18,8 +18,8 @@ $footer_columns = array_filter( array( 'footer-1', 'footer-2', 'footer-3' ), 'is
 $cookie_policy = get_page_by_path( 'about-kevin-pirnie/cookie-policy' ) ?: get_page_by_path( 'cookie-policy' );
 $cookie_url = $cookie_policy && 'publish' === $cookie_policy -> post_status && '' === $cookie_policy -> post_password ? get_permalink( $cookie_policy ) : '';
 ?>
+    <div class="site-bottom-wave" aria-hidden="true"></div>
 </main>
-<div class="site-bottom-wave" aria-hidden="true"></div>
 <footer class="site-footer">
     <?php if( $footer_columns ) : ?>
         <div class="site-footer-widgets shell">
