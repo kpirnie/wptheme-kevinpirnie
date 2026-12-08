@@ -54,7 +54,13 @@ if( ! class_exists( 'KPT' ) ) {
 
             // pull in the theme stylesheet
             add_action( 'wp_enqueue_scripts', function ( ) {
-                wp_enqueue_style( 'kpt_theme', get_stylesheet_uri( ), array( ), wp_get_theme( ) -> get( 'Version' ) );
+                $version = wp_get_theme( ) -> get( 'Version' );
+                wp_enqueue_style( 'kpt_theme', get_stylesheet_uri( ), array( ), $version );
+
+                // pull in the compiled utilities when they are available
+                if( is_file( KPT_PATH . 'assets/css/theme.min.css' ) ) {
+                    wp_enqueue_style( 'kpt_utilities', get_template_directory_uri( ) . '/assets/css/theme.min.css', array( 'kpt_theme' ), $version );
+                }
             } );
 
         }

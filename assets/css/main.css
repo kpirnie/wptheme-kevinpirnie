@@ -1,0 +1,17 @@
+@layer theme, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+
+@source '../../*.php';
+@source '../../partials/**/*.php';
+@source '../../work/**/*.php';
+@source '../js/**/*.js';
+
+@theme inline {
+    --color-kp-navy: var(--kp-navy);
+    --color-kp-surface: var(--kp-surface);
+    --color-kp-border: var(--kp-border);
+    --color-kp-text: var(--kp-text);
+    --color-kp-muted: var(--kp-muted);
+    --color-kp-orange: var(--kp-orange);
+}

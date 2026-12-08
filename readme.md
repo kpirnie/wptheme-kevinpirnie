@@ -10,6 +10,19 @@ Personal WordPress theme for [kevinpirnie.com](https://kevinpirnie.com): a dark 
 ---
 
 
+## Styles
+
+WordPress loads the mobile-first base styles directly from `style.css`. Tailwind utilities are built from `assets/css/main.css` using the theme templates and scripts as sources.
+
+To compile the utilities locally:
+
+```sh
+npm install
+npm run build
+```
+
+The build writes `assets/css/theme.min.css`. WordPress loads it when present.
+
 ## License
 
 [MIT](LICENSE)

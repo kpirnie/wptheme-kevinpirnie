@@ -9,3 +9,212 @@ License: MIT
 License URI: https://opensource.org/licenses/MIT
 Text Domain: kpt
 */
+
+:root {
+    color-scheme: dark;
+    --kp-navy: #0c1627;
+    --kp-surface: #111e31;
+    --kp-border: #364b63;
+    --kp-text: #f5f7ff;
+    --kp-muted: #bdc9db;
+    --kp-orange: #fd6a4f;
+    --kp-gutter: clamp(1rem, 4.5vw, 5rem);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--kp-navy) radial-gradient(circle, #26364d 0.75px, transparent 0.75px) 0 0 / 22px 22px;
+    color: var(--kp-text);
+    font: 1rem / 1.6 system-ui, sans-serif;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0 0 0.65em;
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw, 4rem);
+}
+
+h2 {
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+}
+
+p,
+ul,
+ol {
+    margin-block: 0 1rem;
+}
+
+a {
+    color: var(--kp-orange);
+    text-underline-offset: 0.2em;
+}
+
+a:hover {
+    text-decoration-thickness: 0.14em;
+}
+
+:focus-visible {
+    outline: 2px solid var(--kp-orange);
+    outline-offset: 0.25rem;
+}
+
+.screen-reader-text:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.screen-reader-text:focus {
+    position: fixed;
+    inset: 1rem auto auto 1rem;
+    z-index: 100;
+    padding: 0.5rem 1rem;
+    background: var(--kp-navy);
+}
+
+.shell {
+    margin-inline: var(--kp-gutter);
+}
+
+.site-header,
+.site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 2rem;
+    padding-block: 1.25rem;
+}
+
+.site-header ul,
+.site-footer ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site-header a,
+.site-footer a {
+    display: inline-block;
+    padding-block: 0.25rem;
+    color: var(--kp-text);
+    text-decoration: none;
+}
+
+.site-header a:hover,
+.site-footer a:hover,
+.site-header [aria-current="page"] {
+    color: var(--kp-orange);
+}
+
+.site-header .custom-logo {
+    max-width: min(18rem, 75vw);
+}
+
+.site-brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+/* keep nested links accessible when the menu wraps */
+.site-header ul ul {
+    padding-inline-start: 0.75rem;
+    border-inline-start: 1px solid var(--kp-border);
+}
+
+.site-footer {
+    border-top: 1px solid var(--kp-border);
+    color: var(--kp-muted);
+    font-size: 0.875rem;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+.section {
+    padding-block: clamp(1.75rem, 5vw, 3.5rem);
+}
+
+.section + .section {
+    border-top: 1px solid var(--kp-border);
+}
+
+.cards {
+    display: grid;
+    gap: 1rem;
+}
+
+.card {
+    min-width: 0;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    border: 1px solid var(--kp-border);
+    border-radius: 0.625rem;
+    background: var(--kp-surface);
+}
+
+.card h2 {
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+}
+
+.card h2 a {
+    color: var(--kp-text);
+}
+
+.card time,
+.card p {
+    color: var(--kp-muted);
+}
+
+.pagination {
+    margin-block-start: 1.5rem;
+}
+
+.pagination .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+}
+
+@media (min-width: 42rem) {
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 64rem) {
+    .site-header {
+        justify-content: space-between;
+    }
+
+    .site-footer nav {
+        margin-inline-start: auto;
+    }
+
+    .cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}

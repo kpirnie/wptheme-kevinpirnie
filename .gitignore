@@ -4,3 +4,4 @@ composer.lock
 auth.json
 assets/fonts/fontawesome/
 fa-generator.php
+assets/css/theme.min.css
