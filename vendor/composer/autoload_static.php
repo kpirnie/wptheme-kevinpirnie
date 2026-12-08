@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit24e41bbaee1332276f826502c7093d78
+class ComposerStaticInit685c8b31d19873871591d1eac39f59fa
 {
     public static $files = array (
         'ba9d48e15f523509ccea42e2c2c173d6' => __DIR__ . '/../..' . '/work/kpt.php',
@@ -26,19 +26,6 @@ class ComposerStaticInit24e41bbaee1332276f826502c7093d78
 
     public static $classMap = array (
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
-        'KPT_Assets' => __DIR__ . '/../..' . '/work/inc/theme-assets.php',
-        'KPT_Blocks' => __DIR__ . '/../..' . '/work/inc/theme-blocks.php',
-        'KPT_CPTs' => __DIR__ . '/../..' . '/work/inc/theme-cpts.php',
-        'KPT_Contact_Form' => __DIR__ . '/../..' . '/work/inc/theme-contact-form.php',
-        'KPT_Main_Nav_Walker' => __DIR__ . '/../..' . '/work/inc/theme-menu-walkers.php',
-        'KPT_Mobile_Nav_Walker' => __DIR__ . '/../..' . '/work/inc/theme-menu-walkers.php',
-        'KPT_Performance' => __DIR__ . '/../..' . '/work/inc/theme-performance.php',
-        'KPT_Settings' => __DIR__ . '/../..' . '/work/inc/theme-settings.php',
-        'KPT_Shortcodes' => __DIR__ . '/../..' . '/work/inc/theme-shortcodes.php',
-        'KPT_Supports' => __DIR__ . '/../..' . '/work/inc/theme-supports.php',
-        'KPT_Top_Header_Nav_Walker' => __DIR__ . '/../..' . '/work/inc/theme-menu-walkers.php',
-        'KPT_Utilities' => __DIR__ . '/../..' . '/work/inc/theme-utilities.php',
-        'KPT_Widgets' => __DIR__ . '/../..' . '/work/inc/theme-widgets.php',
         'KP\\WPFieldFramework\\BlockGenerator' => __DIR__ . '/..' . '/kevinpirnie/kpt-wpfieldframework/src/BlockGenerator.php',
         'KP\\WPFieldFramework\\ExportImport' => __DIR__ . '/..' . '/kevinpirnie/kpt-wpfieldframework/src/ExportImport.php',
         'KP\\WPFieldFramework\\FieldTypes' => __DIR__ . '/..' . '/kevinpirnie/kpt-wpfieldframework/src/FieldTypes.php',
@@ -49,16 +36,14 @@ class ComposerStaticInit24e41bbaee1332276f826502c7093d78
         'KP\\WPFieldFramework\\Repeater' => __DIR__ . '/..' . '/kevinpirnie/kpt-wpfieldframework/src/Repeater.php',
         'KP\\WPFieldFramework\\Sanitizer' => __DIR__ . '/..' . '/kevinpirnie/kpt-wpfieldframework/src/Sanitizer.php',
         'KP\\WPFieldFramework\\Storage' => __DIR__ . '/..' . '/kevinpirnie/kpt-wpfieldframework/src/Storage.php',
-        'Tailwind_Menu_Walker' => __DIR__ . '/../..' . '/work/inc/theme-menu.php',
-        'Tailwind_Responsive_Menu_Walker' => __DIR__ . '/../..' . '/work/inc/theme-menu.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit24e41bbaee1332276f826502c7093d78::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit24e41bbaee1332276f826502c7093d78::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit24e41bbaee1332276f826502c7093d78::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit685c8b31d19873871591d1eac39f59fa::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit685c8b31d19873871591d1eac39f59fa::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit685c8b31d19873871591d1eac39f59fa::$classMap;
 
         }, null, ClassLoader::class);
     }
