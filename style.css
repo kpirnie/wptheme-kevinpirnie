@@ -114,13 +114,13 @@ a:hover {
     padding-inline: var(--kp-gutter);
 }
 
-.site-header.is-pinned {
+.site-header-stack {
     position: sticky;
     z-index: 20;
     inset-block-start: var(--kp-admin-bar-height);
-    background: rgb(6 18 34 / 96%);
+    background: rgb(6 18 34 / 72%);
     box-shadow: 0 1px var(--kp-border);
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(14px);
 }
 
 @media (min-width: 601px) {
@@ -136,7 +136,7 @@ a:hover {
 }
 
 @media (max-width: 63.999rem) {
-    .site-header.is-pinned .site-navigation {
+    .site-header-stack .site-navigation {
         max-height: 65dvh;
         overflow: auto;
         padding: 0.25rem;
@@ -876,7 +876,7 @@ pre {
 /* Shared portfolio presentation. */
 .site-header {
     border-bottom: 1px solid var(--kp-border);
-    background: var(--kp-navy);
+    background: transparent;
 }
 
 .site-header .site-brand {
@@ -1126,5 +1126,100 @@ pre {
         z-index: -1;
         background: linear-gradient(90deg, var(--kp-navy) 25%, rgb(6 18 34 / 92%) 43%, rgb(6 18 34 / 15%) 100%);
         content: '';
+    }
+}
+
+/* Always-sticky utility and primary navigation. */
+.site-utility {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    padding: 0.35rem var(--kp-gutter);
+    border-bottom: 1px solid var(--kp-border);
+    font-size: 0.8rem;
+}
+
+.site-utility ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site-utility a {
+    color: var(--kp-muted);
+    text-decoration: none;
+}
+
+.site-utility a:hover {
+    color: var(--kp-orange);
+}
+
+.utility-social {
+    margin-inline-start: auto;
+}
+
+.site-header-stack .site-header {
+    padding-block: 0.85rem;
+}
+
+.kpt-latest-articles .kpt-article-card-image {
+    width: 100%;
+    aspect-ratio: 520 / 193;
+    margin-block-end: 1rem;
+    overflow: hidden;
+    border: 1px solid var(--kp-border);
+    border-radius: 0.375rem;
+    background: var(--kp-navy);
+}
+
+/* Place the decorative wave above the footer on every page. */
+.site-bottom-wave {
+    height: clamp(5rem, 12vw, 11rem);
+    margin-block-start: auto;
+    background: url("assets/images/cta-wave.svg") center bottom / 100% 100% no-repeat;
+    pointer-events: none;
+}
+
+body {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+.site-footer {
+    width: 100%;
+}
+
+.site-footer-secondary {
+    border-top: 1px solid var(--kp-border);
+    background: #040d19;
+}
+
+.site-footer-meta {
+    justify-content: space-between;
+    padding-block: 0.8rem;
+}
+
+.site-footer-widgets {
+    border-bottom: 0;
+}
+
+@media (max-width: 41.999rem) {
+    .site-utility {
+        gap: 0.4rem;
+    }
+
+    .site-utility ul {
+        gap: 0.25rem 0.6rem;
+    }
+
+    .site-header-stack .site-navigation {
+        max-height: 48dvh;
     }
 }
