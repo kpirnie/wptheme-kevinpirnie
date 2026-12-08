@@ -299,6 +299,8 @@ a:hover {
 
 .kpt-scroll-top {
     position: fixed;
+    display: grid;
+    place-items: center;
     z-index: 3;
     inset: auto var(--kp-gutter) max(1rem, env(safe-area-inset-bottom)) auto;
     width: 2.75rem;
@@ -309,6 +311,15 @@ a:hover {
     color: var(--kp-navy);
     font: 700 1.25rem / 1 system-ui, sans-serif;
     cursor: pointer;
+}
+
+.kpt-scroll-top[hidden] {
+    display: none;
+}
+
+.kpt-scroll-top svg {
+    width: 1.25rem;
+    height: 1.25rem;
 }
 
 @media print {
@@ -816,10 +827,19 @@ pre {
     color: var(--kp-orange);
 }
 
+.article-listing .pagination .nav-links {
+    justify-content: center;
+}
+
+.article-listing .pagination .page-numbers {
+    background: rgb(6 18 34 / 72%);
+    backdrop-filter: blur(14px);
+}
+
 .article-listing .pagination .page-numbers.current {
     border-color: var(--kp-orange);
-    background: var(--kp-orange);
-    color: var(--kp-navy);
+    background: rgb(0 200 245 / 18%);
+    color: var(--kp-orange);
 }
 
 .article-content .post-navigation {
@@ -839,7 +859,8 @@ pre {
     padding: 0.75rem 1rem;
     border: 1px solid var(--kp-border);
     border-radius: 0.5rem;
-    background: var(--kp-surface);
+    background: rgb(6 18 34 / 72%);
+    backdrop-filter: blur(14px);
     color: var(--kp-text);
     text-decoration: none;
     overflow-wrap: anywhere;
