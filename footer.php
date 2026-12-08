@@ -16,7 +16,23 @@ defined( 'ABSPATH' ) || die( 'No direct script access allowed' );
 </main>
 <footer class="site-footer shell">
     <p>&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?></p>
-    <?php wp_nav_menu( array( 'theme_location' => 'footer', 'container' => 'nav', 'container_aria_label' => __( 'Footer navigation', 'kpt' ), 'fallback_cb' => false ) ); ?>
+    <div class="footer-navigation">
+        <?php
+        // pull in the assigned social and footer links
+        wp_nav_menu( array(
+            'theme_location'       => 'social',
+            'container'            => 'nav',
+            'container_aria_label' => __( 'Social links', 'kpt' ),
+            'fallback_cb'          => false,
+        ) );
+        wp_nav_menu( array(
+            'theme_location'       => has_nav_menu( 'bottom' ) ? 'bottom' : 'footer',
+            'container'            => 'nav',
+            'container_aria_label' => __( 'Footer navigation', 'kpt' ),
+            'fallback_cb'          => false,
+        ) );
+        ?>
+    </div>
     <?php the_privacy_policy_link( ); ?>
 </footer>
 <?php wp_footer( ); ?>

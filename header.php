@@ -29,8 +29,23 @@ defined( 'ABSPATH' ) || die( 'No direct script access allowed' );
     <?php else : ?>
         <a class="site-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php bloginfo( 'name' ); ?></a>
     <?php endif; ?>
-    <nav aria-label="<?php esc_attr_e( 'Primary navigation', 'kpt' ); ?>">
-        <?php wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false ) ); ?>
-    </nav>
+    <button type="button" class="menu-toggle" aria-controls="primary-navigation" aria-expanded="false" hidden>
+        <?php esc_html_e( 'Menu', 'kpt' ); ?>
+    </button>
+    <div id="primary-navigation" class="site-navigation" data-submenu-label="<?php esc_attr_e( 'Toggle submenu', 'kpt' ); ?>">
+        <nav aria-label="<?php esc_attr_e( 'Primary navigation', 'kpt' ); ?>">
+            <?php wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false ) ); ?>
+        </nav>
+        <?php wp_nav_menu( array(
+            'theme_location'       => 'top',
+            'container'            => 'nav',
+            'container_aria_label' => __( 'Utility navigation', 'kpt' ),
+            'fallback_cb'          => false,
+        ) ); ?>
+        <details class="site-search">
+            <summary><?php esc_html_e( 'Search', 'kpt' ); ?></summary>
+            <?php get_search_form( ); ?>
+        </details>
+    </div>
 </header>
 <main id="content" class="shell">

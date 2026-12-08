@@ -49,6 +49,9 @@ if( ! class_exists( 'KPT' ) ) {
             // keep the existing menu locations
             register_nav_menus( array(
                 'primary' => __( 'Primary Menu', 'kpt' ),
+                'top'     => __( 'Top Header Menu', 'kpt' ),
+                'social'  => __( 'Social Menu', 'kpt' ),
+                'bottom'  => __( 'Footer Bottom Menu', 'kpt' ),
                 'footer'  => __( 'Footer Menu', 'kpt' ),
             ) );
 
@@ -56,6 +59,9 @@ if( ! class_exists( 'KPT' ) ) {
             add_action( 'wp_enqueue_scripts', function ( ) {
                 $version = wp_get_theme( ) -> get( 'Version' );
                 wp_enqueue_style( 'kpt_theme', get_stylesheet_uri( ), array( ), $version );
+
+                // pull in the menu controls
+                wp_enqueue_script( 'kpt_navigation', get_template_directory_uri( ) . '/assets/js/navigation.js', array( ), $version, true );
 
                 // pull in the compiled utilities when they are available
                 if( is_file( KPT_PATH . 'assets/css/theme.min.css' ) ) {

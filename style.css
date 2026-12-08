@@ -139,10 +139,81 @@ a:hover {
     font-weight: 700;
 }
 
-/* keep nested links accessible when the menu wraps */
-.site-header ul ul {
+.site-navigation {
+    display: grid;
+    flex-basis: 100%;
+    gap: 0.75rem;
+}
+
+.site-navigation[hidden],
+.site-navigation ul[hidden] {
+    display: none;
+}
+
+.site-navigation nav ul {
+    display: block;
+}
+
+.site-navigation ul ul {
     padding-inline-start: 0.75rem;
     border-inline-start: 1px solid var(--kp-border);
+}
+
+.menu-toggle,
+.submenu-toggle,
+.site-search summary {
+    color: var(--kp-text);
+    cursor: pointer;
+}
+
+.menu-toggle {
+    margin-inline-start: auto;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--kp-border);
+    border-radius: 0.375rem;
+    background: var(--kp-surface);
+    font: inherit;
+}
+
+.submenu-toggle {
+    min-width: 1.75rem;
+    min-height: 1.75rem;
+    border: 0;
+    background: transparent;
+}
+
+.submenu-toggle::before {
+    display: inline-block;
+    width: 0.4rem;
+    height: 0.4rem;
+    border: solid currentColor;
+    border-width: 0 1px 1px 0;
+    content: '';
+    transform: translateY(-0.15rem) rotate(45deg);
+}
+
+.submenu-toggle[aria-expanded="true"]::before {
+    transform: rotate(225deg);
+}
+
+.site-search form {
+    padding: 0.75rem;
+    background: var(--kp-surface);
+    border: 1px solid var(--kp-border);
+    border-radius: 0.375rem;
+}
+
+.site-search input[type="search"] {
+    min-width: 0;
+    max-width: 100%;
+    padding: 0.4rem;
+    font: inherit;
+}
+
+.footer-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
 }
 
 .site-footer {
@@ -210,7 +281,42 @@ a:hover {
         justify-content: space-between;
     }
 
-    .site-footer nav {
+    .site-navigation {
+        display: flex;
+        flex: 0 1 auto;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem 1.25rem;
+    }
+
+    .site-navigation nav > ul {
+        display: flex;
+    }
+
+    .site-navigation li,
+    .site-search {
+        position: relative;
+    }
+
+    .site-navigation ul ul.kpt-submenu:not([hidden]),
+    .site-search form {
+        position: absolute;
+        z-index: 2;
+        inset-inline-end: 0;
+        min-width: max-content;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid var(--kp-border);
+        border-radius: 0.375rem;
+        background: var(--kp-surface);
+    }
+
+    .site-navigation ul ul ul.kpt-submenu:not([hidden]) {
+        position: static;
+        padding-inline-start: 0.75rem;
+        border: 0;
+    }
+
+    .footer-navigation {
         margin-inline-start: auto;
     }
 
