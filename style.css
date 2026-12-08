@@ -481,7 +481,7 @@ a:hover {
     gap: 1.5rem;
 }
 
-.portfolio-breadcrumbs {
+.site-breadcrumbs {
     margin-block-end: 1.5rem;
 }
 
@@ -505,5 +505,98 @@ a:hover {
 @media (min-width: 64rem) {
     .portfolio-detail {
         grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+}
+
+.article-layout,
+.article-sidebar {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.article-layout > * {
+    min-width: 0;
+}
+
+.article-sidebar {
+    align-content: start;
+}
+
+.article-sidebar ul {
+    margin: 0;
+    padding-inline-start: 1.25rem;
+}
+
+.article-sidebar .article-taxonomy-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem 0.75rem;
+    padding: 0;
+    list-style: none;
+}
+
+.article-listing .kpt-article-card-image {
+    aspect-ratio: 520 / 193;
+    margin-block-end: 1rem;
+    overflow: hidden;
+    border: 1px solid var(--kp-border);
+    border-radius: 0.375rem;
+    background: var(--kp-navy);
+}
+
+.kpt-article-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.article-listing .kpt-article-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    color: var(--kp-muted);
+    font-size: 0.875rem;
+}
+
+.article-listing .kpt-article-card-meta a {
+    color: inherit;
+}
+
+.kpt-search-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.kpt-search-form input[type="search"] {
+    flex: 1 1 8rem;
+    min-width: 0;
+    padding: 0.45rem 0.65rem;
+    border: 1px solid var(--kp-border);
+    border-radius: 0.375rem;
+    background: var(--kp-navy);
+    color: var(--kp-text);
+    font: inherit;
+}
+
+.kpt-search-form button {
+    padding: 0.45rem 0.75rem;
+    border: 1px solid var(--kp-orange);
+    border-radius: 0.375rem;
+    background: var(--kp-orange);
+    color: var(--kp-navy);
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+@media (min-width: 64rem) {
+    .article-layout {
+        grid-template-columns: minmax(0, 2fr) minmax(15rem, 1fr);
+        gap: 2rem;
+    }
+
+    .article-listing .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }

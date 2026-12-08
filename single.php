@@ -22,26 +22,39 @@ while( have_posts( ) ) :
         'title'   => get_the_title( ),
         'post_id' => get_the_ID( ),
     ) );
-    ?>
-    <article id="post-<?php the_ID( ); ?>" <?php post_class( 'section article-content' ); ?>>
-        <?php if( 'post' === get_post_type( ) ) : ?>
-            <p class="article-byline">
-                <time datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_date( ) ); ?></time>
-                <span><?php the_author( ); ?></span>
-            </p>
-        <?php endif; ?>
-        <?php
-        the_content( );
-        wp_link_pages( );
 
-        // keep the article taxonomy links with the article
-        if( 'post' === get_post_type( ) && ! post_password_required( ) ) {
-            the_category( ', ' );
-            the_tags( '<p>', ', ', '</p>' );
-            the_post_navigation( );
-        }
-        ?>
-    </article>
+    $article = 'post' === get_post_type( );
+    ?>
+    <section class="section">
+        <?php get_template_part( 'partials/navigation/breadcrumbs' ); ?>
+        <div<?php echo $article ? ' class="article-layout"' : ''; ?>>
+            <article id="post-<?php the_ID( ); ?>" <?php post_class( 'article-content' ); ?>>
+                <?php if( $article ) : ?>
+                    <p class="article-byline">
+                        <time datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_date( ) ); ?></time>
+                        <span><?php the_author( ); ?></span>
+                    </p>
+                    <?php if( has_excerpt( ) && ! post_password_required( ) ) :
+                        the_excerpt( );
+                    endif;
+                endif;
+
+                the_content( );
+                wp_link_pages( );
+
+                // keep the article taxonomy links with the article
+                if( $article && ! post_password_required( ) ) {
+                    the_category( ', ' );
+                    the_tags( '<p>', ', ', '</p>' );
+                    the_post_navigation( );
+                }
+                ?>
+            </article>
+            <?php if( $article ) :
+                get_template_part( 'partials/sidebar/articles' );
+            endif; ?>
+        </div>
+    </section>
 <?php endwhile;
 
 get_footer( );

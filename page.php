@@ -30,6 +30,10 @@ while( have_posts( ) ) :
     ?>
     <article id="page-<?php the_ID( ); ?>" <?php post_class( $home ? 'home-content article-content' : 'section article-content' ); ?>>
         <?php
+        if( ! $home && wp_get_post_parent_id( get_the_ID( ) ) ) {
+            get_template_part( 'partials/navigation/breadcrumbs' );
+        }
+
         the_content( );
         wp_link_pages( );
         ?>

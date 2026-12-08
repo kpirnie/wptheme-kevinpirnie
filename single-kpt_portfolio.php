@@ -37,9 +37,7 @@ while( have_posts( ) ) :
     ) );
     ?>
     <section class="section">
-        <?php if( function_exists( 'yoast_breadcrumb' ) ) :
-            yoast_breadcrumb( '<nav class="portfolio-breadcrumbs" aria-label="' . esc_attr__( 'Breadcrumbs', 'kpt' ) . '">', '</nav>' );
-        endif; ?>
+        <?php get_template_part( 'partials/navigation/breadcrumbs' ); ?>
         <div class="portfolio-detail">
             <article id="post-<?php echo esc_attr( $project_id ); ?>" <?php post_class( 'article-content' ); ?>>
                 <?php

@@ -27,6 +27,15 @@ $category = $categories[0] ?? null;
 ?>
 
 <article <?php post_class( 'card kpt-article-card', $article ); ?>>
+    <?php if( ! empty( $args['show_image'] ) ) : ?>
+        <div class="kpt-article-card-image">
+            <?php
+            if( ! post_password_required( $article ) ) {
+                echo get_the_post_thumbnail( $article, 'articlelist', array( 'alt' => '', 'loading' => 'lazy' ) );
+            }
+            ?>
+        </div>
+    <?php endif; ?>
     <<?php echo $heading; ?>><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $title ); ?></a></<?php echo $heading; ?>>
     <?php echo wp_kses_post( apply_filters( 'the_excerpt', get_the_excerpt( $article ) ) ); ?>
     <div class="kpt-article-card-meta">
