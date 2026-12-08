@@ -81,6 +81,10 @@ if( ! class_exists( 'KPT' ) ) {
             require_once KPT_PATH . 'work/inc/theme-contact-form.php';
             ( new KPT_Contact_Form( ) ) -> init( );
 
+            // fire up the resume page fields
+            require_once KPT_PATH . 'work/inc/theme-resume.php';
+            ( new KPT_Resume( ) ) -> init( );
+
             // pull in the theme stylesheet
             add_action( 'wp_enqueue_scripts', function ( ) {
                 $version = wp_get_theme( ) -> get( 'Version' );
