@@ -7,6 +7,10 @@
     "icon": "images-alt2",
     "textdomain": "kpt",
     "attributes": {
+        "sectionDescription": {
+            "type": "string",
+            "default": ""
+        },
         "imageSize": {
             "type": "string"
         },

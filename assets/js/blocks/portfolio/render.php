@@ -44,6 +44,10 @@ if( $anchor ) {
 ?>
 
 <div <?php echo get_block_wrapper_attributes( $wrapper ); ?>>
+    <?php $section_description = trim( $attributes['sectionDescription'] ?? '' ); ?>
+    <?php if( '' !== $section_description ) : ?>
+        <p class="kpt-section-description"><?php echo esc_html( $section_description ); ?></p>
+    <?php endif; ?>
     <?php foreach( $projects as $index => $project ) :
         $id = $project -> ID;
         $featured = 0 === $index;
@@ -60,7 +64,10 @@ if( $anchor ) {
                 <?php if( $excerpt ) : ?>
                     <p><?php echo esc_html( $excerpt ); ?></p>
                 <?php endif; ?>
-                <span><?php esc_html_e( 'View Project', 'kpt' ); ?></span>
+                <span class="kpt-project-action">
+                    <?php esc_html_e( 'View Project', 'kpt' ); ?>
+                    <span aria-hidden="true">→</span>
+                </span>
             </div>
         </a>
     <?php endforeach; ?>

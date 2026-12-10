@@ -16,7 +16,7 @@ Set a static homepage under Settings → Reading. Use Appearance → Homepage He
 
 ## Homepage sections
 
-In the page editor, insert **Homepage Sections** from Patterns. It adds Applications, Services, Latest Articles, and CTA Display in order. Select a published CTA in the CTA Display settings, or use Mini Contact Form in that spot.
+In the block editor, insert **Applications**, **Services**, **Latest Articles**, and **CTA Display** individually. Select a published CTA in the CTA Display settings. Insert **Social Icon Menu** wherever you want the menu assigned to the Social location to appear.
 
 Set the hero’s Projects button to `#projects` to jump to the Applications block. Set the Contact button to `#contact` for the pattern’s CTA, or point it to the existing contact page. If you use the mini form instead, give it the `contact` anchor in the block settings.
 
@@ -34,7 +34,7 @@ Add the Services block to any page and choose its heading, count, and order in t
 
 ## Contact forms
 
-Use **Contact Form** for the full form or **Mini Contact Form** for a shorter CTA. Both forms save entries under **Contact Form** and notify the WordPress administration email address. If reCAPTCHA is enabled, configure both v3 keys under **Theme Options**.
+Use **Contact Form** to display the form. It saves entries under **Contact Form** and notifies the WordPress administration email address. If reCAPTCHA is enabled, configure both v3 keys under **Theme Options**.
 
 ## Resume
 

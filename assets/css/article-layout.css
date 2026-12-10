@@ -16,6 +16,16 @@
     min-width: 0;
 }
 
+.article-content:not(.home-content) :where(.wp-block-image img, .wp-block-post-featured-image img, .wp-caption img, img[class*="wp-image-"]):not(.is-style-rounded img) {
+    border: 1px solid var(--kp-border);
+    border-radius: 0.625rem;
+}
+
+.article-content:not(.home-content) :where(.wp-block-image figcaption, .wp-caption-text) {
+    color: var(--kp-muted);
+    font-size: 0.875rem;
+}
+
 .article-sidebar {
     align-content: start;
 }

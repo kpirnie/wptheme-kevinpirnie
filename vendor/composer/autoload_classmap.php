@@ -16,7 +16,6 @@ return array(
     'KPT_Portfolio' => $baseDir . '/work/inc/theme-portfolio.php',
     'KPT_Resume' => $baseDir . '/work/inc/theme-resume.php',
     'KPT_Services' => $baseDir . '/work/inc/theme-services.php',
-    'KPT_Shortcodes' => $baseDir . '/work/inc/theme-shortcodes.php',
     'KPT_Widgets' => $baseDir . '/work/inc/theme-widgets.php',
     'KP\\WPFieldFramework\\BlockGenerator' => $vendorDir . '/kevinpirnie/kpt-wpfieldframework/src/BlockGenerator.php',
     'KP\\WPFieldFramework\\ExportImport' => $vendorDir . '/kevinpirnie/kpt-wpfieldframework/src/ExportImport.php',

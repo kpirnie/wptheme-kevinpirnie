@@ -7,6 +7,10 @@
     "icon": "admin-tools",
     "textdomain": "kpt",
     "attributes": {
+        "sectionDescription": {
+            "type": "string",
+            "default": ""
+        },
         "heading": {
             "type": "string",
             "default": "How I can help."

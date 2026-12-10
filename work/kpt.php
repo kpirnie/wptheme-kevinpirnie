@@ -65,6 +65,7 @@ if( ! class_exists( 'KPT' ) ) {
             // pull in the shared sprite icons
             require_once KPT_PATH . 'work/inc/theme-icons.php';
             add_filter( 'nav_menu_item_title', array( 'KPT_Icons', 'social_menu_title' ), 10, 3 );
+            add_filter( 'widget_nav_menu_args', array( 'KPT_Icons', 'footer_social_menu_args' ), 10, 3 );
             add_filter( 'nav_menu_item_title', array( 'KPT_Icons', 'primary_submenu_title' ), 10, 4 );
 
             // fire up applications and their block
@@ -87,9 +88,10 @@ if( ! class_exists( 'KPT' ) ) {
             require_once KPT_PATH . 'work/inc/theme-resume.php';
             ( new KPT_Resume( ) ) -> init( );
 
-            // register the latest articles block
+            // register the standalone article and social menu blocks
             add_action( 'init', function ( ) {
                 register_block_type( KPT_PATH . 'assets/js/blocks/latest-articles' );
+                register_block_type( KPT_PATH . 'assets/js/blocks/social-menu' );
             } );
 
             // fire up the existing calls to action
@@ -100,11 +102,9 @@ if( ! class_exists( 'KPT' ) ) {
             require_once KPT_PATH . 'work/inc/theme-cookie-consent.php';
             ( new KPT_Cookie_Consent( ) ) -> init( );
 
-            // fire up the existing footer widgets and shortcodes
+            // fire up the existing footer widgets
             require_once KPT_PATH . 'work/inc/theme-widgets.php';
-            require_once KPT_PATH . 'work/inc/theme-shortcodes.php';
             ( new KPT_Widgets( ) ) -> add_sidebars( );
-            ( new KPT_Shortcodes( ) ) -> add_shortcodes( );
 
             // fire up the optional critical CSS controls
             require_once KPT_PATH . 'work/inc/theme-critical-css.php';

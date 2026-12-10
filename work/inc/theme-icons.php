@@ -143,6 +143,28 @@ class KPT_Icons {
     }
 
     /**
+     * footer_social_menu_args
+     *
+     * Apply the social icon layout to the mini social menu in footer widgets.
+     *
+     * @since 8.4
+     * @access public
+     * @param array $menu_args The menu display arguments.
+     * @param WP_Term $menu The assigned menu.
+     * @param array $widget_args The sidebar display arguments.
+     * @return array The menu display arguments.
+    */
+    public static function footer_social_menu_args( array $menu_args, WP_Term $menu, array $widget_args ) : array {
+
+        if( 'mini-social' === $menu -> slug && str_starts_with( $widget_args['id'] ?? '', 'footer-' ) ) {
+            $menu_args['menu_class'] = ( $menu_args['menu_class'] ?? 'menu' ) . ' kpt-social-menu mini-social';
+        }
+
+        return $menu_args;
+
+    }
+
+    /**
      * social_menu_title
      *
      * Add the sprite icon to the assigned social menu links.
@@ -156,7 +178,7 @@ class KPT_Icons {
     */
     public static function social_menu_title( string $title, WP_Post $item, stdClass $args ) : string {
 
-        if( 'social' !== ( $args -> theme_location ?? '' ) ) {
+        if( 'social' !== ( $args -> theme_location ?? '' ) && ! in_array( 'mini-social', explode( ' ', $args -> menu_class ?? '' ), true ) ) {
             return $title;
         }
 

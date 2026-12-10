@@ -347,7 +347,7 @@ if (! class_exists('\KP\WPFieldFramework\Framework')) {
             // Framework admin script.
             $script_path = $this->assets_path . '/js/wsf-admin.js';
             if (file_exists($script_path)) {
-                wp_enqueue_script('kp-wsf-admin', $this->assets_url . '/js/wsf-admin.js', array('jquery', 'wp-color-picker', 'jquery-ui-datepicker', 'jquery-ui-sortable'), self::VERSION, true);
+                wp_enqueue_script('kp-wsf-admin', $this->assets_url . '/js/wsf-admin.js', array('jquery', 'wplink', 'wp-color-picker', 'jquery-ui-datepicker', 'jquery-ui-sortable'), (string) filemtime($script_path), true);
                 // Localize script with framework data.
                 wp_localize_script(
                     'kp-wsf-admin',

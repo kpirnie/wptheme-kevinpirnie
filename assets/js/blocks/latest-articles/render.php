@@ -56,6 +56,10 @@ if( ! $archive_url ) {
             <?php endif; ?>
         </header>
     <?php endif; ?>
+    <?php $section_description = trim( $attributes['sectionDescription'] ?? '' ); ?>
+    <?php if( '' !== $section_description ) : ?>
+        <p class="kpt-section-description"><?php echo esc_html( $section_description ); ?></p>
+    <?php endif; ?>
     <div class="cards">
         <?php foreach( $articles as $article ) :
             get_template_part( 'partials/content/article-card', null, array(

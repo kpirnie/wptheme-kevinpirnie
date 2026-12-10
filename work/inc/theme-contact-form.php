@@ -75,41 +75,36 @@ if ( ! class_exists( 'KPT_Contact_Form' ) ) {
         /**
          * register_blocks
          *
-         * Register both contact blocks with the same renderer.
+         * Register the contact form block.
          *
          * @since 8.4
          * @access public
         */
         public function register_blocks( ) : void {
 
-            $version = wp_get_theme( ) -> get( 'Version' );
             $base_url = get_template_directory_uri( ) . '/assets/js/';
             wp_register_script( 'kpt-contact-editor', $base_url . 'blocks/contact/editor.js', array(
                 'wp-blocks', 'wp-block-editor', 'wp-element', 'wp-server-side-render',
-            ), $version, true );
-            wp_register_style( 'kpt-contact-block', $base_url . 'blocks/contact/style.css', array( ), $version );
+            ), (string) filemtime( KPT_PATH . 'assets/js/blocks/contact/editor.js' ), true );
+            wp_register_style( 'kpt-contact-block', $base_url . 'blocks/contact/style.css', array( ), (string) filemtime( KPT_PATH . 'assets/js/blocks/contact/style.css' ) );
 
-            foreach( array( 'contact-form-block', 'mini-contact-form-block' ) as $name ) {
-                $mini = 'mini-contact-form-block' === $name;
-                register_block_type( 'kpt/' . $name, array(
-                    'api_version'           => 3,
-                    'title'                 => $mini ? __( 'Mini Contact Form', 'kpt' ) : __( 'Contact Form', 'kpt' ),
-                    'category'              => 'widgets',
-                    'icon'                  => 'email',
-                    'editor_script_handles' => array( 'kpt-contact-editor' ),
-                    'style_handles'         => array( 'kpt-contact-block' ),
-                    'attributes'            => array( 'anchor' => array( 'type' => 'string' ) ),
-                    'supports'              => array( 'align' => array( 'wide', 'full' ), 'anchor' => true, 'html' => false ),
-                    'render_callback'       => function ( array $attributes ) use ( $mini ) : string {
-                        ob_start( );
-                        get_template_part( 'partials/contact', null, array(
-                            'mini'   => $mini,
-                            'anchor' => $attributes['anchor'] ?? '',
-                        ) );
-                        return ob_get_clean( );
-                    },
-                ) );
-            }
+            register_block_type( 'kpt/contact-form-block', array(
+                'api_version'           => 3,
+                'title'                 => __( 'Contact Form', 'kpt' ),
+                'category'              => 'widgets',
+                'icon'                  => 'email',
+                'editor_script_handles' => array( 'kpt-contact-editor' ),
+                'style_handles'         => array( 'kpt-contact-block' ),
+                'attributes'            => array( 'anchor' => array( 'type' => 'string' ) ),
+                'supports'              => array( 'align' => array( 'wide', 'full' ), 'anchor' => true, 'html' => false ),
+                'render_callback'       => function ( array $attributes ) : string {
+                    ob_start( );
+                    get_template_part( 'partials/contact', null, array(
+                        'anchor' => $attributes['anchor'] ?? '',
+                    ) );
+                    return ob_get_clean( );
+                },
+            ) );
 
         }
 
@@ -246,6 +241,7 @@ if ( ! class_exists( 'KPT_Contact_Form' ) ) {
         }
 
         public function render_meta_box( $post ) : void {
+            $full_name = get_post_meta( $post->ID, '_contact_full_name', true );
             $first_name = get_post_meta( $post->ID, '_contact_first_name', true );
             $last_name = get_post_meta( $post->ID, '_contact_last_name', true );
             $email = get_post_meta( $post->ID, '_contact_email', true );
@@ -257,8 +253,12 @@ if ( ! class_exists( 'KPT_Contact_Form' ) ) {
 
             ?>
             <div style="padding: 10px;">
-                <p><strong>First Name:</strong> <?php echo esc_html( $first_name ); ?></p>
-                <p><strong>Last Name:</strong> <?php echo esc_html( $last_name ); ?></p>
+                <?php if( '' !== $full_name ) : ?>
+                    <p><strong><?php esc_html_e( 'Full Name:', 'kpt' ); ?></strong> <?php echo esc_html( $full_name ); ?></p>
+                <?php else : ?>
+                    <p><strong>First Name:</strong> <?php echo esc_html( $first_name ); ?></p>
+                    <p><strong>Last Name:</strong> <?php echo esc_html( $last_name ); ?></p>
+                <?php endif; ?>
                 <p><strong>Email:</strong> <a href="mailto:<?php echo esc_attr( $email ); ?>"><?php echo esc_html( $email ); ?></a></p>
                 <p><strong>Phone:</strong> <?php echo esc_html( $phone ); ?></p>
                 <?php if ( $url ) : ?>
@@ -308,7 +308,7 @@ if ( ! class_exists( 'KPT_Contact_Form' ) ) {
 
             // make sure each submitted field is a string before reading it
             $input = array( );
-            foreach( array( 'kpt_contact_nonce', 'first_name', 'last_name', 'email', 'phone', 'url', 'message', 'privacy_consent', 'website_url', 'company_name', 'form_token', 'g-recaptcha-response' ) as $field ) {
+            foreach( array( 'kpt_contact_nonce', 'full_name', 'first_name', 'last_name', 'email', 'phone', 'url', 'message', 'privacy_consent', 'website_url', 'company_name', 'form_token', 'g-recaptcha-response' ) as $field ) {
                 $value = $_POST[$field] ?? '';
                 if( ! is_string( $value ) ) {
                     wp_die( esc_html__( 'Invalid form submission.', 'kpt' ), '', array( 'response' => 400 ) );
@@ -354,13 +354,13 @@ if ( ! class_exists( 'KPT_Contact_Form' ) ) {
                 '/\b(SEO|backlink|rank|traffic)\b.*\b(service|offer|guarantee)/i',
             );
 
-            $check_fields = array(
-                sanitize_text_field( $input['first_name'] ),
-                sanitize_text_field( $input['last_name'] ),
-                sanitize_textarea_field( $input['message'] ),
-            );
-
-            $combined_content = implode( ' ', $check_fields );
+            // keep the full name as entered, including names with more or fewer than two parts
+            $has_full_name = isset( $_POST['full_name'] );
+            $first_name = sanitize_text_field( $input['first_name'] );
+            $last_name = sanitize_text_field( $input['last_name'] );
+            $name = $has_full_name ? sanitize_text_field( $input['full_name'] ) : $first_name . ' ' . $last_name;
+            $message = sanitize_textarea_field( $input['message'] );
+            $combined_content = $name . ' ' . $message;
 
             foreach ( $spam_patterns as $pattern ) {
                 if ( preg_match( $pattern, $combined_content ) ) {
@@ -411,16 +411,14 @@ if ( ! class_exists( 'KPT_Contact_Form' ) ) {
             }
 
             // Sanitize inputs
-            $first_name = sanitize_text_field( $input['first_name'] );
-            $last_name = sanitize_text_field( $input['last_name'] );
             $email = sanitize_email( $input['email'] );
             $phone = sanitize_text_field( $input['phone'] );
             $url = esc_url_raw( $input['url'] );
-            $message = sanitize_textarea_field( $input['message'] );
             $privacy_consent = in_array( $input['privacy_consent'], array( '1', 'on' ), true );
 
             // Validate required fields
-            if ( empty( $first_name ) || empty( $last_name ) || empty( $email ) || empty( $message ) || ! $privacy_consent ) {
+            $has_name = $has_full_name ? '' !== $name : ! empty( $first_name ) && ! empty( $last_name );
+            if ( ! $has_name || empty( $email ) || empty( $message ) || ! $privacy_consent ) {
                 wp_die( 'Please fill in all required fields and accept the privacy policy' );
             }
 
@@ -431,14 +429,18 @@ if ( ! class_exists( 'KPT_Contact_Form' ) ) {
             // Create submission post
             $post_id = wp_insert_post( array(
                 'post_type' => 'kpt_contact',
-                'post_title' => wp_slash( $first_name . ' ' . $last_name ),
+                'post_title' => wp_slash( $name ),
                 'post_status' => 'publish',
             ) );
 
             if ( $post_id ) {
                 // Save meta data
-                update_post_meta( $post_id, '_contact_first_name', wp_slash( $first_name ) );
-                update_post_meta( $post_id, '_contact_last_name', wp_slash( $last_name ) );
+                if( $has_full_name ) {
+                    update_post_meta( $post_id, '_contact_full_name', wp_slash( $name ) );
+                } else {
+                    update_post_meta( $post_id, '_contact_first_name', wp_slash( $first_name ) );
+                    update_post_meta( $post_id, '_contact_last_name', wp_slash( $last_name ) );
+                }
                 update_post_meta( $post_id, '_contact_email', wp_slash( $email ) );
                 update_post_meta( $post_id, '_contact_phone', wp_slash( $phone ) );
                 update_post_meta( $post_id, '_contact_url', wp_slash( $url ) );
@@ -448,9 +450,9 @@ if ( ! class_exists( 'KPT_Contact_Form' ) ) {
 
                 // Send email notification
                 $to = get_option( 'admin_email' );
-                $subject = 'New Contact Form Submission from ' . $first_name . ' ' . $last_name;
+                $subject = 'New Contact Form Submission from ' . $name;
                 $body = "New contact form submission:\n\n";
-                $body .= "Name: {$first_name} {$last_name}\n";
+                $body .= "Name: {$name}\n";
                 $body .= "Email: {$email}\n";
                 $body .= "Phone: {$phone}\n";
                 if ( $url ) {

@@ -41,13 +41,13 @@ $tags = get_tags( array( 'orderby' => 'count', 'order' => 'DESC' ) );
         <?php get_search_form( array( 'aria_label' => __( 'Search from the article sidebar', 'kpt' ) ) ); ?>
     </section>
     <?php if( $archives ) : ?>
-        <section class="card" data-article-disclosure>
+        <section class="card" data-sidebar-disclosure>
             <h2><?php esc_html_e( 'Article Archives', 'kpt' ); ?></h2>
             <ul id="<?php echo esc_attr( wp_unique_id( 'article-archives-' ) ); ?>" class="article-taxonomy-links article-index-list"><?php echo wp_kses_post( $archives ); ?></ul>
         </section>
     <?php endif; ?>
     <?php if( $categories ) : ?>
-        <section class="card" data-article-disclosure>
+        <section class="card" data-sidebar-disclosure>
             <h2><?php esc_html_e( 'Article Categories', 'kpt' ); ?></h2>
             <ul id="<?php echo esc_attr( wp_unique_id( 'article-categories-' ) ); ?>" class="article-taxonomy-links article-index-list">
                 <?php foreach( $categories as $category ) : ?>

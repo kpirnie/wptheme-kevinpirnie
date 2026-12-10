@@ -38,11 +38,16 @@ if( $anchor ) {
 }
 
 $heading = trim( $attributes['heading'] );
+$title_tag = $heading ? 'h3' : 'h2';
 ?>
 
 <section <?php echo get_block_wrapper_attributes( $wrapper ); ?>>
     <?php if( $heading ) : ?>
         <h2><?php echo esc_html( $heading ); ?></h2>
+    <?php endif; ?>
+    <?php $section_description = trim( $attributes['sectionDescription'] ?? '' ); ?>
+    <?php if( '' !== $section_description ) : ?>
+        <p class="kpt-section-description"><?php echo esc_html( $section_description ); ?></p>
     <?php endif; ?>
     <div class="kpt-service-grid">
         <?php foreach( $services -> posts as $service ) :
@@ -53,19 +58,18 @@ $heading = trim( $attributes['heading'] );
             $link    = get_post_meta( $id, 'service_link', true );
             $url     = esc_url( $link['url'] ?? '' );
             $title   = get_the_title( $id ) ?: __( 'Untitled service', 'kpt' );
+            $excerpt = trim( wp_strip_all_tags( get_the_excerpt( $service ) ) );
             ?>
             <article class="kpt-service">
-                <?php if( $icon ) : ?>
-                    <div class="kpt-service-icon"><?php echo $icon; // The icon renderer escapes its output. ?></div>
-                <?php endif; ?>
                 <div class="kpt-service-content">
-                    <?php if( $heading ) : ?>
-                        <h3><?php echo esc_html( $title ); ?></h3>
-                    <?php else : ?>
-                        <h2><?php echo esc_html( $title ); ?></h2>
-                    <?php endif; ?>
-                    <?php if( $service -> post_excerpt ) : ?>
-                        <p><?php echo esc_html( $service -> post_excerpt ); ?></p>
+                    <<?php echo $title_tag; ?> class="kpt-service-title">
+                        <?php if( $icon ) : ?>
+                            <span class="kpt-service-icon"><?php echo $icon; // The icon renderer escapes its output. ?></span>
+                        <?php endif; ?>
+                        <span><?php echo esc_html( $title ); ?></span>
+                    </<?php echo $title_tag; ?>>
+                    <?php if( '' !== $excerpt ) : ?>
+                        <p><?php echo esc_html( $excerpt ); ?></p>
                     <?php endif; ?>
                     <?php if( $url ) :
                         $label = ( $link['title'] ?? '' ) ?: __( 'Learn More', 'kpt' );
@@ -74,6 +78,7 @@ $heading = trim( $attributes['heading'] );
                         ?>
                         <a href="<?php echo esc_url( $url ); ?>" aria-label="<?php echo esc_attr( $accessible_label ); ?>"<?php echo '_blank' === ( $link['target'] ?? '' ) ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>>
                             <?php echo esc_html( $label ); ?>
+                            <span aria-hidden="true">→</span>
                         </a>
                     <?php endif; ?>
                 </div>

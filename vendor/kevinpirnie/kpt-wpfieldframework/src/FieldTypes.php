@@ -575,8 +575,8 @@ if (! class_exists('\KP\WPFieldFramework\FieldTypes')) {
             // Link button.
             $html .= sprintf(
                 ' <button type="button" class="button kp-wsf-link-select %s" data-target="%s">%s</button>',
-                esc_attr($field['id']),
                 $custom_class,
+                esc_attr($field['id']),
                 esc_html__('Select Link', 'kp-wsf')
             );
 

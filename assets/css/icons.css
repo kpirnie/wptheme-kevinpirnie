@@ -10,6 +10,16 @@
     gap: 0.375rem;
 }
 
+.kpt-social-menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
 .kpt-social-icon {
     width: 1.125rem;
     height: 1.125rem;

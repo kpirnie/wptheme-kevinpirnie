@@ -88,53 +88,57 @@
                 return;
             }
 
+            let currentField = null;
+
             $(document).on('click', '.kp-wsf-link-select', function (e) {
                 e.preventDefault();
 
                 const $button = $(this);
-                const targetId = $button.data('target');
                 const $container = $button.closest('.kp-wsf-link-field');
                 const $urlInput = $container.find('.kp-wsf-link-url');
                 const $titleInput = $container.find('.kp-wsf-link-title');
+                const $targetInput = $container.find('.kp-wsf-link-target');
 
-                // Store reference to current field.
-                window.kpWsfCurrentLinkField = {
-                    container: $container,
-                    urlInput: $urlInput,
-                    titleInput: $titleInput
-                };
-
-                // Set current values in wpLink.
-                $('#wp-link-url').val($urlInput.val());
-                $('#wp-link-text').val($titleInput.val());
-
-                // Open wpLink dialog.
-                wpLink.open(targetId + '_url');
-            });
-
-            // Handle wpLink submit.
-            $(document).on('wplink-close', function () {
-                if (!window.kpWsfCurrentLinkField) {
+                if (!$urlInput.attr('id')) {
                     return;
                 }
 
+                currentField = { button: this, $urlInput, $titleInput, $targetInput };
+
+                // Open first because WordPress resets the dialog when it opens.
+                wpLink.open($urlInput.attr('id'));
+                $('#wp-link-url').val($urlInput.val());
+                $('#wp-link-text').val($titleInput.val());
+                $('#wp-link-target').prop('checked', $targetInput.prop('checked'));
+            });
+
+            // Save field values before WordPress tries to insert anchor markup.
+            document.addEventListener('click', function (e) {
+                if (!currentField || !e.target.closest('#wp-link-submit')) {
+                    return;
+                }
+
+                e.preventDefault();
+                e.stopImmediatePropagation();
+
                 const linkAtts = wpLink.getAttrs();
-                const $field = window.kpWsfCurrentLinkField;
-
-                if (linkAtts.href) {
-                    $field.urlInput.val(linkAtts.href);
+                if (!linkAtts.href || /^(?:javascript|data):/i.test(linkAtts.href)) {
+                    $('#wp-link-url').trigger('focus');
+                    return;
                 }
 
-                const linkText = $('#wp-link-text').val();
-                if (linkText) {
-                    $field.titleInput.val(linkText);
-                }
+                currentField.$urlInput.val(linkAtts.href).trigger('change');
+                currentField.$titleInput.val($('#wp-link-text').val()).trigger('change');
+                currentField.$targetInput.prop('checked', linkAtts.target === '_blank').trigger('change');
+                wpLink.close('noReset');
+            }, true);
 
-                if (linkAtts.target === '_blank') {
-                    $field.container.find('.kp-wsf-link-target').prop('checked', true);
+            $(document).on('wplink-close', function () {
+                if (currentField) {
+                    const { button } = currentField;
+                    currentField = null;
+                    button.focus();
                 }
-
-                window.kpWsfCurrentLinkField = null;
             });
         },
 

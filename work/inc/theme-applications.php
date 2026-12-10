@@ -46,6 +46,7 @@ class KPT_Applications {
                 'post_types' => array( 'kpt_application' ),
                 'context'    => 'side',
                 'fields'     => array(
+                    array( 'id' => 'application_favicon', 'type' => 'image', 'label' => __( 'Application Favicon', 'kpt' ) ),
                     array(
                         'id'          => 'application_sprite_icon',
                         'type'        => 'select',

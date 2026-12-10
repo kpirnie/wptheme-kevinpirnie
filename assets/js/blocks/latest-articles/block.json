@@ -7,6 +7,10 @@
     "icon": "admin-post",
     "textdomain": "kpt",
     "attributes": {
+        "sectionDescription": {
+            "type": "string",
+            "default": ""
+        },
         "heading": {
             "type": "string",
             "default": "From the Notebook."

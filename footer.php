@@ -38,10 +38,11 @@ $cookie_url = $cookie_policy && 'publish' === $cookie_policy -> post_status && '
     <?php endif; ?>
     <div class="site-footer-secondary">
         <div class="site-footer-meta shell">
-            <p>Copyright &copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?>, All Rights Reserved.</p>
+            <p>Copyright &copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?>, <?php esc_html_e( 'All Rights Reserved.', 'kpt' ); ?></p>
             <nav class="footer-navigation" aria-label="<?php esc_attr_e( 'Privacy and cookie policies', 'kpt' ); ?>">
-                <?php the_privacy_policy_link( ); ?>
-                <?php if( $cookie_url ) : ?>
+                <?php $privacy_page = get_page_by_path( 'data-protection-privacy-policy' ); ?>
+                <?php if( $privacy_page && $cookie_url ) : ?>
+                    <a href="<?php echo esc_url( get_permalink( $privacy_page ) ); ?>" rel="privacy-policy"><?php esc_html_e( 'Privacy Policy', 'kpt' ); ?></a>
                     <a href="<?php echo esc_url( $cookie_url ); ?>"><?php esc_html_e( 'Cookie Policy', 'kpt' ); ?></a>
                 <?php endif; ?>
             </nav>

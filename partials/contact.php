@@ -2,7 +2,7 @@
 /**
  * partials/contact.php
  *
- * This renders the full or compact contact form.
+ * This renders the contact form.
  *
  * @since 8.4
  * @author Kevin Pirnie <me@kpirnie.com>
@@ -12,7 +12,6 @@
 // We don't want to allow direct access to this
 defined( 'ABSPATH' ) || die( 'No direct script access allowed' );
 
-$mini = ! empty( $args['mini'] );
 $preview = defined( 'REST_REQUEST' ) && REST_REQUEST;
 $form_id = wp_unique_id( 'kpt-contact-' );
 $settings = (array) maybe_unserialize( get_option( 'kptheme_settings', array( ) ) );
@@ -27,7 +26,7 @@ if( ! $preview && $protected && $site_key ) {
 }
 
 $privacy_url = get_privacy_policy_url( ) ?: home_url( '/about-kevin-pirnie/privacy-policy/' );
-$wrapper = array( 'class' => $mini ? 'section kpt-contact kpt-contact-mini' : 'kpt-contact' );
+$wrapper = array( 'class' => 'kpt-contact' );
 $anchor = sanitize_title( $args['anchor'] ?? '' );
 if( $anchor ) {
     $wrapper['id'] = $anchor;
@@ -35,9 +34,6 @@ if( $anchor ) {
 ?>
 
 <div <?php echo get_block_wrapper_attributes( $wrapper ); ?>>
-    <?php if( $mini ) : ?>
-        <h2><?php esc_html_e( 'Have a project in mind?', 'kpt' ); ?></h2>
-    <?php endif; ?>
     <?php if( $success ) : ?>
         <p class="kpt-contact-success" role="status"><?php esc_html_e( 'Thank you. Your message has been received.', 'kpt' ); ?></p>
     <?php endif; ?>
@@ -65,23 +61,21 @@ if( $anchor ) {
                         <?php esc_html_e( 'Last name', 'kpt' ); ?>
                         <input type="text" name="last_name" autocomplete="family-name" required>
                     </label>
-                    <label<?php echo $mini ? ' class="kpt-contact-wide"' : ''; ?>>
+                    <label>
                         <?php esc_html_e( 'Email address', 'kpt' ); ?>
                         <input type="email" name="email" autocomplete="email" required>
                     </label>
-                    <?php if( ! $mini ) : ?>
-                        <label>
-                            <?php esc_html_e( 'Phone', 'kpt' ); ?>
-                            <input type="tel" name="phone" autocomplete="tel">
-                        </label>
-                        <label class="kpt-contact-wide">
-                            <?php esc_html_e( 'Website URL', 'kpt' ); ?>
-                            <input type="url" name="url" autocomplete="url">
-                        </label>
-                    <?php endif; ?>
+                    <label>
+                        <?php esc_html_e( 'Phone', 'kpt' ); ?>
+                        <input type="tel" name="phone" autocomplete="tel">
+                    </label>
+                    <label class="kpt-contact-wide">
+                        <?php esc_html_e( 'Website URL', 'kpt' ); ?>
+                        <input type="url" name="url" autocomplete="url">
+                    </label>
                     <label class="kpt-contact-wide">
                         <?php esc_html_e( 'Message', 'kpt' ); ?>
-                        <textarea name="message" rows="<?php echo $mini ? '3' : '6'; ?>" required></textarea>
+                        <textarea name="message" rows="6" required></textarea>
                     </label>
                 </div>
                 <div class="kpt-contact-consent">
@@ -91,9 +85,7 @@ if( $anchor ) {
                         <a href="<?php echo esc_url( $privacy_url ); ?>"><?php esc_html_e( 'Read the Privacy Policy', 'kpt' ); ?></a>
                     </span>
                 </div>
-                <?php if( ! $mini ) : ?>
-                    <p class="kpt-contact-note"><?php esc_html_e( 'By submitting this form, you consent to Kevin Pirnie collecting and using your contact information to respond to your inquiry and for related business purposes. Your information will be stored securely, shared only with necessary service providers, and retained as outlined in our Privacy Policy.', 'kpt' ); ?></p>
-                <?php endif; ?>
+                <p class="kpt-contact-note"><?php esc_html_e( 'By submitting this form, you consent to Kevin Pirnie collecting and using your contact information to respond to your inquiry and for related business purposes. Your information will be stored securely, shared only with necessary service providers, and retained as outlined in our Privacy Policy.', 'kpt' ); ?></p>
                 <?php if( $protected && ! $preview ) : ?>
                     <input type="hidden" name="g-recaptcha-response">
                     <p class="kpt-contact-note">

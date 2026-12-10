@@ -19,7 +19,6 @@
                 "php": ">=8.2"
             },
             "time": "2026-07-22T15:29:47+00:00",
-            "published-time": "2026-07-22T15:30:32+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {

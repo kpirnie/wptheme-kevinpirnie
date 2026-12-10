@@ -63,19 +63,41 @@ class KPT_Portfolio {
             }
         }, 10, 2 );
 
-        // link back to the portfolio page in Yoast breadcrumbs
+        // use the portfolio landing page and its ancestors in project breadcrumbs
         add_filter( 'wpseo_breadcrumb_links', function ( array $links ) : array {
-            if( is_singular( 'kpt_portfolio' ) && $links ) {
-                $page = get_page_by_path( 'about-kevin-pirnie/wordpress-devops-portfolio' );
-                if( $page instanceof WP_Post && 'publish' === $page -> post_status ) {
-                    array_splice( $links, -1, 0, array( array(
-                        'url'  => get_permalink( $page ),
-                        'text' => __( 'My Portfolio', 'kpt' ),
-                        'id'   => $page -> ID,
-                    ) ) );
+            if( ! is_singular( 'kpt_portfolio' ) || count( $links ) < 2 ) {
+                return $links;
+            }
+
+            $post_type = get_post_type_object( 'kpt_portfolio' );
+            $path = $post_type -> rewrite['slug'] ?? '';
+            $page = $path ? get_page_by_path( $path ) : null;
+            if( ! $page instanceof WP_Post || 'publish' !== $page -> post_status ) {
+                return $links;
+            }
+
+            // keep Yoast's home and project crumbs and replace the middle with the page path
+            $page_ids = array_reverse( get_post_ancestors( $page ) );
+            $page_ids[] = $page -> ID;
+            $trail = array( );
+            foreach( $page_ids as $page_id ) {
+                if( 'publish' === get_post_status( $page_id ) && (int) get_option( 'page_on_front' ) !== $page_id ) {
+                    $label = get_post_meta( $page_id, '_yoast_wpseo_bctitle', true );
+                    if( '' === $label ) {
+                        $label = 'about-kevin-pirnie' === get_post_field( 'post_name', $page_id )
+                            ? __( 'About Kevin', 'kpt' )
+                            : get_the_title( $page_id );
+                    }
+
+                    $trail[] = array(
+                        'url'  => get_permalink( $page_id ),
+                        'text' => $label,
+                        'id'   => $page_id,
+                    );
                 }
             }
 
+            array_splice( $links, 1, -1, $trail );
             return $links;
         } );
 

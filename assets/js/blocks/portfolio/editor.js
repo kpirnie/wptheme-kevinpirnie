@@ -2,7 +2,7 @@
 
     const el = element.createElement;
     const { InspectorControls, useBlockProps } = blockEditor;
-    const { PanelBody, Placeholder, SelectControl } = components;
+    const { PanelBody, Placeholder, SelectControl, TextareaControl } = components;
     const { __ } = i18n;
     const ServerSideRender = serverSideRender.ServerSideRender || serverSideRender.default || serverSideRender;
 
@@ -29,6 +29,11 @@
                 blockProps,
                 el(InspectorControls, null,
                     el(PanelBody, { title: __('Image Settings', 'kpt') },
+                        el(TextareaControl, {
+                            label: __('Section Description', 'kpt'),
+                            value: attributes.sectionDescription,
+                            onChange: (sectionDescription) => setAttributes({ sectionDescription }),
+                        }),
                         el(SelectControl, {
                             label: __('Featured Image Size', 'kpt'),
                             value: attributes.imageSize || attributes.featuredImageSize,

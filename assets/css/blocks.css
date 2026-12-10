@@ -1,5 +1,11 @@
+.kpt-section-description {
+    max-width: 72ch;
+    margin: 0 0 1rem;
+    color: var(--kp-muted);
+    overflow-wrap: anywhere;
+}
+
 .kpt-service {
-    flex-direction: column;
     padding: clamp(1rem, 2vw, 1.5rem);
     border: 1px solid var(--kp-border);
     border-radius: 0.625rem;

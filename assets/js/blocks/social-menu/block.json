@@ -1,0 +1,15 @@
+{
+    "apiVersion": 3,
+    "name": "kpt/social-icon-menu",
+    "title": "Social Icon Menu",
+    "description": "Display icons from the assigned Social menu.",
+    "category": "widgets",
+    "icon": "share",
+    "textdomain": "kpt",
+    "supports": {
+        "html": false
+    },
+    "editorScript": "file:./editor.js",
+    "editorStyle": "file:../../../css/icons.css",
+    "render": "file:./render.php"
+}

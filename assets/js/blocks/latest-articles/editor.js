@@ -2,7 +2,7 @@
 
     const el = element.createElement;
     const { InspectorControls, useBlockProps } = blockEditor;
-    const { PanelBody, Placeholder, TextControl } = components;
+    const { PanelBody, Placeholder, TextControl, TextareaControl } = components;
     const { __ } = i18n;
     const ServerSideRender = serverSideRender.ServerSideRender || serverSideRender.default || serverSideRender;
 
@@ -15,6 +15,11 @@
                 blockProps,
                 el(InspectorControls, null,
                     el(PanelBody, { title: __('Latest Articles Settings', 'kpt') },
+                        el(TextareaControl, {
+                            label: __('Section Description', 'kpt'),
+                            value: attributes.sectionDescription,
+                            onChange: (sectionDescription) => setAttributes({ sectionDescription }),
+                        }),
                         el(TextControl, {
                             label: __('Heading', 'kpt'),
                             value: attributes.heading,

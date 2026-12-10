@@ -35,7 +35,6 @@ class ComposerStaticInit145af5fb6c599eff9b6bd9b1ffcb83ef
         'KPT_Portfolio' => __DIR__ . '/../..' . '/work/inc/theme-portfolio.php',
         'KPT_Resume' => __DIR__ . '/../..' . '/work/inc/theme-resume.php',
         'KPT_Services' => __DIR__ . '/../..' . '/work/inc/theme-services.php',
-        'KPT_Shortcodes' => __DIR__ . '/../..' . '/work/inc/theme-shortcodes.php',
         'KPT_Widgets' => __DIR__ . '/../..' . '/work/inc/theme-widgets.php',
         'KP\\WPFieldFramework\\BlockGenerator' => __DIR__ . '/..' . '/kevinpirnie/kpt-wpfieldframework/src/BlockGenerator.php',
         'KP\\WPFieldFramework\\ExportImport' => __DIR__ . '/..' . '/kevinpirnie/kpt-wpfieldframework/src/ExportImport.php',

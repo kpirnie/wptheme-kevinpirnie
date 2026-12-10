@@ -7,8 +7,7 @@
     margin-block-end: 1rem;
 }
 
-.kpt-applications-header h2,
-.kpt-application-title :is(h2, h3) {
+.kpt-applications-header h2 {
     margin: 0;
 }
 
@@ -18,16 +17,27 @@
 }
 
 .kpt-application-card {
+    --kpt-application-padding: 0.875rem;
     display: flex;
     min-width: 0;
     flex-direction: column;
     align-items: start;
     gap: 0.75rem;
-    padding: 0.875rem;
+    padding: var(--kpt-application-padding);
     border: 1px solid var(--kp-border, #364b63);
     border-radius: 0.625rem;
     background: var(--kp-surface, #111e31);
     color: var(--kp-text, #f5f7ff);
+}
+
+.kpt-application-card-header {
+    align-self: stretch;
+    margin-block-start: calc(-1 * var(--kpt-application-padding));
+    margin-inline: calc(-1 * var(--kpt-application-padding));
+    padding: 0.75rem var(--kpt-application-padding);
+    border-block-end: 2px solid rgb(0 200 245 / 55%);
+    border-radius: 0.625rem 0.625rem 0 0;
+    background: rgb(6 18 34 / 35%);
 }
 
 .kpt-application-screenshot {
@@ -47,22 +57,33 @@
     object-position: top;
 }
 
-.kpt-application-title {
+.kpt-application-details {
     display: flex;
-    align-items: center;
-    gap: 0.5rem;
+    align-items: start;
+    gap: 0.875rem;
+    width: 100%;
 }
 
-.kpt-application-title .kpt-sprite-icon {
+.kpt-application-details :is(.kpt-sprite-icon, .kpt-application-favicon) {
     color: var(--kp-orange, #fd6a4f);
-    width: 1.75rem;
-    height: 1.75rem;
+    width: 5rem;
+    height: 5rem;
     flex: none;
 }
 
-.kpt-application-title :is(h2, h3) {
+.kpt-application-favicon {
+    object-fit: contain;
+}
+
+.kpt-application-details > p {
+    min-width: 0;
     overflow-wrap: anywhere;
+}
+
+.kpt-application-card .kpt-application-title {
+    margin: 0;
     font-size: 1.1rem;
+    overflow-wrap: anywhere;
 }
 
 .kpt-application-card p {
@@ -72,6 +93,8 @@
 
 .kpt-application-card > a {
     margin-block-start: auto;
+    align-self: end;
+    text-align: end;
     color: var(--kp-orange, #fd6a4f);
 }
 
@@ -83,6 +106,10 @@
 
 @media (min-width: 64rem) {
     .kpt-application-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .kpt-application-grid:has(> :nth-child(4)) {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 }

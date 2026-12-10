@@ -113,7 +113,30 @@ document.querySelectorAll('link[data-kpt-deferred]').forEach((stylesheet) => {
     }
 }
 
-document.querySelectorAll('[data-article-disclosure]').forEach((section) => {
+document.querySelectorAll('.portfolio-project-hero').forEach((hero) => {
+    const link = hero.querySelector('.portfolio-project-screenshot-link');
+    const dialog = hero.querySelector('.portfolio-project-screenshot-dialog');
+
+    if (typeof dialog?.showModal !== 'function') {
+        return;
+    }
+
+    const image = dialog.querySelector('img');
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+            return;
+        }
+
+        event.preventDefault();
+        if (!image.hasAttribute('src')) {
+            image.src = link.href;
+        }
+        dialog.showModal();
+    });
+});
+
+document.querySelectorAll('[data-sidebar-disclosure]').forEach((section) => {
     const desktop = window.matchMedia('(min-width: 64rem)');
     const heading = section.querySelector('h2');
     const list = section.querySelector('.article-index-list');
@@ -122,7 +145,7 @@ document.querySelectorAll('[data-article-disclosure]').forEach((section) => {
     let expanded = false;
 
     toggle.type = 'button';
-    toggle.className = 'article-disclosure-toggle';
+    toggle.className = 'sidebar-disclosure-toggle';
     toggle.setAttribute('aria-controls', list.id);
 
     const updateDisclosure = () => {

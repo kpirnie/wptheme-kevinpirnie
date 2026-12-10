@@ -32,7 +32,7 @@ class ComposerAutoloaderInit145af5fb6c599eff9b6bd9b1ffcb83ef
         call_user_func(\Composer\Autoload\ComposerStaticInit145af5fb6c599eff9b6bd9b1ffcb83ef::getInitializer($loader));
 
         $loader->setClassMapAuthoritative(true);
-        $loader->setApcuPrefix('5d4eb4d03039ffecd9d5');
+        $loader->setApcuPrefix('0c63dfb1c5b4c58e562c');
         $loader->register(true);
 
         $filesToLoad = \Composer\Autoload\ComposerStaticInit145af5fb6c599eff9b6bd9b1ffcb83ef::$files;
