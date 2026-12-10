@@ -1,0 +1,19 @@
+.site-search summary .kpt-sprite-icon,
+.kpt-search-form button .kpt-sprite-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.kpt-social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.kpt-social-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+    flex: none;
+    fill: currentColor;
+    vertical-align: -0.15em;
+}

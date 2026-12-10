@@ -1,0 +1,23 @@
+.shell {
+    margin-inline: var(--kp-gutter);
+}
+
+.section {
+    padding-block: clamp(1.75rem, 5vw, 3.5rem);
+}
+
+.section + .section {
+    border-top: 1px solid var(--kp-border);
+}
+
+.shell {
+    max-width: 90rem;
+    margin-inline: auto;
+    width: calc(100% - 2 * var(--kp-gutter));
+}
+
+#content {
+    position: relative;
+    isolation: isolate;
+    flex: 1 0 auto;
+}

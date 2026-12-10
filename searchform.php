@@ -20,5 +20,7 @@ $label = ( $args['aria_label'] ?? '' ) ?: __( 'Search the site', 'kpt' );
 <form class="kpt-search-form" role="search" aria-label="<?php echo esc_attr( $label ); ?>" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
     <label class="screen-reader-text" for="<?php echo esc_attr( $field_id ); ?>"><?php esc_html_e( 'Search terms', 'kpt' ); ?></label>
     <input id="<?php echo esc_attr( $field_id ); ?>" type="search" name="s" value="<?php echo esc_attr( get_search_query( false ) ); ?>" placeholder="<?php esc_attr_e( 'Search…', 'kpt' ); ?>" required>
-    <button type="submit"><?php esc_html_e( 'Search', 'kpt' ); ?></button>
+    <button type="submit" aria-label="<?php esc_attr_e( 'Search', 'kpt' ); ?>">
+        <?php echo KPT_Icons::render( 'search' ); // The icon renderer escapes the sprite URL. ?>
+    </button>
 </form>

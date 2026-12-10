@@ -60,6 +60,7 @@ if( ! $archive_url ) {
         <?php foreach( $articles as $article ) :
             get_template_part( 'partials/content/article-card', null, array(
                 'article'       => $article,
+                'show_image'    => true,
                 'under_heading' => (bool) $heading,
             ) );
         endforeach; ?>

@@ -12,8 +12,8 @@
 // We don't want to allow direct access to this
 defined( 'ABSPATH' ) || die( 'No direct script access allowed' );
 
-?>
-<script>
+// use WordPress inline script attributes so the CSP provider can attach its nonce
+$script = <<<'JS'
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () {
         window.dataLayer.push(arguments);
@@ -34,4 +34,6 @@ defined( 'ABSPATH' ) || die( 'No direct script access allowed' );
             window.a2a_config.no_3p = 1;
         }
     })();
-</script>
+JS;
+
+wp_print_inline_script_tag( $script, array( 'id' => 'kpt-consent-defaults' ) );

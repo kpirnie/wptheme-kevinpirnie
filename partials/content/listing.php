@@ -14,7 +14,6 @@ defined( 'ABSPATH' ) || die( 'No direct script access allowed' );
 
 ?>
 <section class="section">
-    <?php get_template_part( 'partials/navigation/breadcrumbs' ); ?>
     <div class="article-layout">
         <div class="article-listing">
             <?php if( have_posts( ) ) : ?>

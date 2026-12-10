@@ -46,6 +46,7 @@ if( ! class_exists( 'KPT_Shortcodes' ) ) {
                     'theme_location' => 'social',
                     'container' => 'nav',
                     'container_aria_label' => __( 'Social links', 'kpt' ),
+                    'menu_class' => 'kpt-social-menu',
                     'fallback_cb' => false,
                     'depth' => 1,
                     'echo' => false,

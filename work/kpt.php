@@ -65,6 +65,7 @@ if( ! class_exists( 'KPT' ) ) {
             // pull in the shared sprite icons
             require_once KPT_PATH . 'work/inc/theme-icons.php';
             add_filter( 'nav_menu_item_title', array( 'KPT_Icons', 'social_menu_title' ), 10, 3 );
+            add_filter( 'nav_menu_item_title', array( 'KPT_Icons', 'primary_submenu_title' ), 10, 4 );
 
             // fire up applications and their block
             require_once KPT_PATH . 'work/inc/theme-applications.php';
@@ -105,10 +106,15 @@ if( ! class_exists( 'KPT' ) ) {
             ( new KPT_Widgets( ) ) -> add_sidebars( );
             ( new KPT_Shortcodes( ) ) -> add_shortcodes( );
 
+            // fire up the optional critical CSS controls
+            require_once KPT_PATH . 'work/inc/theme-critical-css.php';
+            ( new KPT_Critical_CSS( ) ) -> init( );
+
             // pull in the theme stylesheet
             add_action( 'wp_enqueue_scripts', function ( ) {
-                $version = wp_get_theme( ) -> get( 'Version' );
-                wp_enqueue_style( 'kpt_theme', get_stylesheet_uri( ), array( ), (string) filemtime( get_stylesheet_directory( ) . '/style.css' ) );
+                // load the compiled theme stylesheet, or the authored rules before a build
+                $stylesheet = is_file( KPT_PATH . 'assets/css/theme.min.css' ) ? 'assets/css/theme.min.css' : 'assets/css/theme.css';
+                wp_enqueue_style( 'kpt_theme', get_template_directory_uri( ) . '/' . $stylesheet, array( ), (string) filemtime( KPT_PATH . $stylesheet ) );
 
                 // pull in the menu controls
                 wp_enqueue_script( 'kpt_navigation', get_template_directory_uri( ) . '/assets/js/navigation.js', array( ), (string) filemtime( KPT_PATH . 'assets/js/navigation.js' ), true );
@@ -122,10 +128,6 @@ if( ! class_exists( 'KPT' ) ) {
                     'fallback' => __( 'Code selected. Use your browser’s copy command.', 'kpt' ),
                 ) );
 
-                // pull in the compiled utilities when they are available
-                if( is_file( KPT_PATH . 'assets/css/theme.min.css' ) ) {
-                    wp_enqueue_style( 'kpt_utilities', get_template_directory_uri( ) . '/assets/css/theme.min.css', array( 'kpt_theme' ), $version );
-                }
             } );
 
         }

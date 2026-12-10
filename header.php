@@ -23,7 +23,26 @@ defined( 'ABSPATH' ) || die( 'No direct script access allowed' );
 <body <?php body_class( ); ?>>
 <?php wp_body_open( ); ?>
 <a class="screen-reader-text" href="#content"><?php esc_html_e( 'Skip to content', 'kpt' ); ?></a>
-<header id="site-top" class="site-header" tabindex="-1">
+<header id="site-top" class="site-header-stack" tabindex="-1">
+    <div class="site-utility">
+        <?php wp_nav_menu( array(
+            'theme_location'       => 'top',
+            'container'            => 'nav',
+            'container_class'      => 'utility-contact',
+            'container_aria_label' => __( 'Contact information', 'kpt' ),
+            'fallback_cb'          => false,
+            'depth'                => 1,
+        ) ); ?>
+        <?php wp_nav_menu( array(
+            'theme_location'       => 'social',
+            'container'            => 'nav',
+            'container_class'      => 'utility-social',
+            'container_aria_label' => __( 'Social links', 'kpt' ),
+            'fallback_cb'          => false,
+            'depth'                => 1,
+        ) ); ?>
+    </div>
+    <div class="site-header">
     <?php if( has_custom_logo( ) ) : ?>
         <?php the_custom_logo( ); ?>
     <?php else : ?>
@@ -36,16 +55,17 @@ defined( 'ABSPATH' ) || die( 'No direct script access allowed' );
         <nav aria-label="<?php esc_attr_e( 'Primary navigation', 'kpt' ); ?>">
             <?php wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false ) ); ?>
         </nav>
-        <?php wp_nav_menu( array(
-            'theme_location'       => 'top',
-            'container'            => 'nav',
-            'container_aria_label' => __( 'Utility navigation', 'kpt' ),
-            'fallback_cb'          => false,
-        ) ); ?>
         <details class="site-search">
-            <summary><?php esc_html_e( 'Search', 'kpt' ); ?></summary>
+            <summary>
+                <span class="screen-reader-text"><?php esc_html_e( 'Search', 'kpt' ); ?></span>
+                <?php echo KPT_Icons::render( 'search' ); // The icon renderer escapes the sprite URL. ?>
+            </summary>
             <?php get_search_form( ); ?>
         </details>
+        <div class="site-search-mobile">
+            <?php get_search_form( ); ?>
+        </div>
+    </div>
     </div>
 </header>
 <main id="content" class="shell">

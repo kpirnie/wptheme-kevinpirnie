@@ -76,14 +76,69 @@ class KPT_Icons {
     public static function render( string $icon ) : string {
 
         // use the sprite only when the selected symbol exists
-        if( ! isset( self::choices( )[$icon] ) ) {
+        if( 'search' !== $icon && ! isset( self::choices( )[$icon] ) ) {
             return '';
         }
+
+        return self::render_symbol( $icon );
+
+    }
+
+    /**
+     * render_symbol
+     *
+     * Render a known symbol from the shared sprite.
+     *
+     * @since 8.4
+     * @access private
+     * @param string $icon The sprite symbol ID.
+     * @return string The decorative SVG markup.
+    */
+    private static function render_symbol( string $icon ) : string {
 
         return sprintf(
             '<svg class="kpt-sprite-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="%s"></use></svg>',
             esc_url( self::sprite_url( ) . '#' . $icon )
         );
+
+    }
+
+    /**
+     * primary_submenu_title
+     *
+     * Add a decorative icon to child items in the primary menu.
+     *
+     * @since 8.4
+     * @access public
+     * @param string $title The menu item's title.
+     * @param WP_Post $item The menu item.
+     * @param stdClass $args The menu arguments.
+     * @param int $depth The menu item's depth.
+     * @return string The title with its icon.
+    */
+    public static function primary_submenu_title( string $title, WP_Post $item, stdClass $args, int $depth ) : string {
+
+        if( 0 === $depth || 'primary' !== ( $args -> theme_location ?? '' ) ) {
+            return $title;
+        }
+
+        // read the icon explicitly assigned in the menu item's CSS Classes field
+        $icons = array(
+            'icon-user'      => 'user',
+            'icon-tools'     => 'tools',
+            'icon-terminal'  => 'terminal',
+            'icon-server'    => 'server',
+            'icon-shield'    => 'shield',
+            'icon-code'      => 'code',
+            'icon-briefcase' => 'briefcase',
+            'icon-articles'  => 'articles',
+            'icon-resume'    => 'resume',
+            'icon-lock'      => 'lock',
+            'icon-cookie'    => 'cookie',
+        );
+        $matches = array_intersect_key( $icons, array_flip( (array) $item -> classes ) );
+
+        return $matches ? self::render_symbol( reset( $matches ) ) . '<span>' . $title . '</span>' : $title;
 
     }
 

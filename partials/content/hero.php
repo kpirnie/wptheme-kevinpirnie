@@ -34,5 +34,11 @@ $image = $post_id && ! post_password_required( $post_id ) ? get_the_post_thumbna
                 </a>
             </h2>
         <?php endif; ?>
+        <?php if( ! empty( $args['excerpt'] ) ) : ?>
+            <p class="compact-hero-excerpt"><?php echo esc_html( $args['excerpt'] ); ?></p>
+        <?php endif; ?>
     </div>
+    <?php if( ! is_front_page( ) ) : ?>
+        <?php get_template_part( 'partials/navigation/breadcrumbs' ); ?>
+    <?php endif; ?>
 </header>

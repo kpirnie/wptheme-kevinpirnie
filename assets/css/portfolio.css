@@ -1,0 +1,27 @@
+.portfolio-detail {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.portfolio-sidebar {
+    align-self: start;
+}
+
+.portfolio-sidebar form {
+    margin-block-end: 1.25rem;
+}
+
+.portfolio-sidebar :is(form, input) {
+    max-width: 100%;
+}
+
+.portfolio-sidebar ul {
+    margin-block-end: 0;
+    padding-inline-start: 1.25rem;
+}
+
+@media (min-width: 64rem) {
+    .portfolio-detail {
+            grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        }
+}

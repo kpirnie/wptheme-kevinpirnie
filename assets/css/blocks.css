@@ -1,0 +1,41 @@
+.kpt-service {
+    flex-direction: column;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    border: 1px solid var(--kp-border);
+    border-radius: 0.625rem;
+    background: linear-gradient(135deg, #102a45, var(--kp-surface) 75%);
+}
+
+.kpt-service-content a,
+.kpt-application-card > a {
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.kpt-service-content a:hover,
+.kpt-application-card > a:hover {
+    text-decoration: underline;
+}
+
+.kpt-application-card,
+.kpt-latest-articles .kpt-article-card {
+    background: linear-gradient(135deg, #102a45, var(--kp-surface) 75%);
+}
+
+.kpt-project:hover {
+    border-color: var(--kp-orange);
+}
+
+.kpt-latest-articles .kpt-article-card-image {
+    width: 100%;
+    aspect-ratio: 520 / 193;
+    margin-block-end: 1rem;
+    overflow: hidden;
+    border: 1px solid var(--kp-border);
+    border-radius: 0.375rem;
+    background: var(--kp-navy);
+}
+
+#content .kpt-cta:last-child .kpt-cta-inner {
+    background-color: rgb(10 27 48 / 65%);
+}

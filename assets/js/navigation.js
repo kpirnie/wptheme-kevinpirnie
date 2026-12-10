@@ -1,3 +1,17 @@
+// Restore the deferred theme stylesheet without inline event handlers.
+document.querySelectorAll('link[data-kpt-deferred]').forEach((stylesheet) => {
+    const applyStyles = () => {
+        stylesheet.media = 'all';
+        stylesheet.removeAttribute('data-kpt-deferred');
+    };
+
+    if (stylesheet.sheet) {
+        applyStyles();
+    } else {
+        stylesheet.addEventListener('load', applyStyles, { once: true });
+    }
+});
+
 {
     // get the menu and its mobile control
     const navigation = document.querySelector('#primary-navigation');
@@ -17,8 +31,15 @@
         };
 
         menuToggle.addEventListener('click', () => {
-            menuToggle.setAttribute('aria-expanded', String(navigation.hidden));
+            const opening = navigation.hidden;
+            const toggleTop = menuToggle.getBoundingClientRect().top;
+            menuToggle.setAttribute('aria-expanded', String(opening));
             resizeMenu();
+
+            // keep the toggle in view when the open header returns to the page flow
+            if (opening && !desktop.matches) {
+                window.scrollBy(0, Math.min(0, menuToggle.getBoundingClientRect().top - toggleTop));
+            }
         });
 
         desktop.addEventListener('change', resizeMenu);
@@ -92,16 +113,51 @@
     }
 }
 
+document.querySelectorAll('[data-article-disclosure]').forEach((section) => {
+    const desktop = window.matchMedia('(min-width: 64rem)');
+    const heading = section.querySelector('h2');
+    const list = section.querySelector('.article-index-list');
+    const title = heading.firstChild;
+    const toggle = document.createElement('button');
+    let expanded = false;
+
+    toggle.type = 'button';
+    toggle.className = 'article-disclosure-toggle';
+    toggle.setAttribute('aria-controls', list.id);
+
+    const updateDisclosure = () => {
+        if (desktop.matches) {
+            heading.append(title);
+            toggle.remove();
+            list.hidden = false;
+            return;
+        }
+
+        if (toggle.parentElement !== heading) {
+            toggle.append(title);
+            heading.append(toggle);
+        }
+        toggle.setAttribute('aria-expanded', String(expanded));
+        list.hidden = !expanded;
+    };
+
+    toggle.addEventListener('click', () => {
+        expanded = !expanded;
+        updateDisclosure();
+    });
+    desktop.addEventListener('change', updateDisclosure);
+    updateDisclosure();
+});
+
 {
     const header = document.querySelector('#site-top');
     const topButton = document.querySelector('#scroll-to-top');
     const sidebars = document.querySelectorAll('.article-sidebar');
 
     if (header) {
-        // keep the header in the layout when it pins to the viewport
+        // update the scroll-to-top control independently of the sticky header
         const updateScrollControls = () => {
             const offset = window.scrollY;
-            header.classList.toggle('is-pinned', offset >= 150);
 
             if (topButton) {
                 topButton.hidden = offset <= 300;
@@ -110,7 +166,8 @@
 
         // measure the header and natural sidebar heights for their sticky offsets
         const updateStickySizes = () => {
-            document.documentElement.style.setProperty('--kp-header-height', header.offsetHeight + 'px');
+            const stickyHeight = getComputedStyle(header).position === 'sticky' ? header.offsetHeight : 0;
+            document.documentElement.style.setProperty('--kp-header-height', stickyHeight + 'px');
             sidebars.forEach((sidebar) => {
                 sidebar.style.setProperty('--kp-sidebar-height', sidebar.offsetHeight + 'px');
             });

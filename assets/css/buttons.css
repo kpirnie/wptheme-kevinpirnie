@@ -1,0 +1,30 @@
+.kpt-scroll-top {
+    position: fixed;
+    display: grid;
+    place-items: center;
+    z-index: 3;
+    inset: auto var(--kp-gutter) max(1rem, env(safe-area-inset-bottom)) auto;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--kp-orange);
+    border-radius: 50%;
+    background: var(--kp-orange);
+    color: var(--kp-navy);
+    font: 700 1.25rem / 1 system-ui, sans-serif;
+    cursor: pointer;
+}
+
+.kpt-scroll-top[hidden] {
+    display: none;
+}
+
+.kpt-scroll-top svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+@media print {
+    .kpt-scroll-top {
+            display: none;
+        }
+}
