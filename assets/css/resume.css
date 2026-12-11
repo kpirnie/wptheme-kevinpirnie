@@ -116,6 +116,19 @@
     margin-block: 0 0.75em;
 }
 
+.kpt-resume-print h3.kpt-heading-with-icon {
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+}
+
+.kpt-resume-print h3.kpt-heading-with-icon > .kpt-sprite-icon:first-child {
+    flex: 0 0 1em;
+    width: 1em;
+    height: 1em;
+    color: #000;
+}
+
 .kpt-resume-print a {
     color: inherit;
     overflow-wrap: anywhere;
