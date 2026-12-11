@@ -150,7 +150,7 @@
 
 .site-footer-widgets .footer-cta,
 .site-footer-widgets .footer-form {
-    padding-block: clamp(1.75rem, 5vw, 3.5rem);
+    padding-block: clamp(1.75rem, 5vw, 2.5rem);
     flex: 1;
     display: flex;
     flex-direction: column;
