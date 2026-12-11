@@ -47,57 +47,15 @@
 }
 
 /* Inline heading icons */
-h3:is(.icon-experience, .icon-communication, .icon-security, .icon-maintainability, .icon-performance, .icon-backup, .icon-monitoring, .icon-application, .icon-ecommerce, .icon-integration) {
+h3.kpt-heading-with-icon {
     display: flex;
     align-items: center;
     gap: 0.5rem;
 }
 
-h3:is(.icon-experience, .icon-communication, .icon-security, .icon-maintainability, .icon-performance, .icon-backup, .icon-monitoring, .icon-application, .icon-ecommerce, .icon-integration)::before {
-    content: '';
+h3.kpt-heading-with-icon > .kpt-sprite-icon:first-child {
     flex: 0 0 24px;
     width: 24px;
     height: 24px;
-    background: var(--kp-orange);
-    mask: var(--heading-icon) center / contain no-repeat;
-}
-
-.icon-experience {
-    --heading-icon: url('../images/rotate-ccw-clock.svg');
-}
-
-.icon-communication {
-    --heading-icon: url('../images/messages-square.svg');
-}
-
-.icon-security {
-    --heading-icon: url('../images/shield-check.svg');
-}
-
-.icon-maintainability {
-    --heading-icon: url('../images/code-xml.svg');
-}
-
-.icon-performance {
-    --heading-icon: url('../images/gauge.svg');
-}
-
-.icon-backup {
-    --heading-icon: url('../images/database-backup.svg');
-}
-
-.icon-monitoring {
-    --heading-icon: url('../images/activity.svg');
-}
-
-.icon-application {
-    --heading-icon: url('../images/app-window.svg');
-}
-
-.icon-ecommerce {
-    --heading-icon: url('../images/shopping-cart.svg');
-}
-
-.icon-integration {
-    --heading-icon: url('../images/plug.svg');
+    color: var(--kp-orange);
 }

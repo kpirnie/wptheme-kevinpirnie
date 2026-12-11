@@ -67,6 +67,9 @@ if( ! class_exists( 'KPT' ) ) {
             add_filter( 'nav_menu_item_title', array( 'KPT_Icons', 'social_menu_title' ), 10, 3 );
             add_filter( 'widget_nav_menu_args', array( 'KPT_Icons', 'footer_social_menu_args' ), 10, 3 );
             add_filter( 'nav_menu_item_title', array( 'KPT_Icons', 'primary_submenu_title' ), 10, 4 );
+            add_filter( 'the_content', array( 'KPT_Icons', 'heading_icons' ), 20 );
+            add_filter( 'widget_block_content', array( 'KPT_Icons', 'heading_icons' ), 20 );
+            add_filter( 'widget_text_content', array( 'KPT_Icons', 'heading_icons' ), 20 );
 
             // fire up applications and their block
             require_once KPT_PATH . 'work/inc/theme-applications.php';

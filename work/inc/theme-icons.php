@@ -43,6 +43,23 @@ class KPT_Icons {
             'video'    => __( 'Video', 'kpt' ),
             'terminal' => __( 'Terminal', 'kpt' ),
             'tools'    => __( 'Tools', 'kpt' ),
+
+            'rotate-ccw-clock' => __( 'History', 'kpt' ),
+            'messages-square'  => __( 'Messages', 'kpt' ),
+            'shield-check'     => __( 'Shield Check', 'kpt' ),
+            'code-xml'         => __( 'Code XML', 'kpt' ),
+            'gauge'            => __( 'Gauge', 'kpt' ),
+            'database-backup'  => __( 'Database Backup', 'kpt' ),
+            'activity'         => __( 'Activity', 'kpt' ),
+            'app-window'       => __( 'Application Window', 'kpt' ),
+            'shopping-cart'    => __( 'Shopping Cart', 'kpt' ),
+            'plug'             => __( 'Plug', 'kpt' ),
+            'mail'             => __( 'Email', 'kpt' ),
+            'phone'            => __( 'Phone', 'kpt' ),
+            'globe'            => __( 'Website', 'kpt' ),
+            'map-pin'          => __( 'Location', 'kpt' ),
+            'social-github'    => __( 'GitHub', 'kpt' ),
+            'social-linkedin'  => __( 'LinkedIn', 'kpt' ),
         );
 
     }
@@ -96,10 +113,99 @@ class KPT_Icons {
     */
     private static function render_symbol( string $icon ) : string {
 
+        $url = esc_url( self::sprite_url( ) . '#' . $icon );
+
+        // social symbols are filled and use a larger coordinate space
+        if( str_starts_with( $icon, 'social-' ) ) {
+            return sprintf(
+                '<svg class="kpt-sprite-icon" width="24" height="24" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><use width="640" height="640" href="%s"></use></svg>',
+                $url
+            );
+        }
+
         return sprintf(
-            '<svg class="kpt-sprite-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="%s"></use></svg>',
-            esc_url( self::sprite_url( ) . '#' . $icon )
+            '<svg class="kpt-sprite-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="%s"></use></svg>',
+            $url
         );
+
+    }
+
+    /**
+     * heading_icons
+     *
+     * Add a decorative sprite icon to H3 headings with an assigned icon class.
+     *
+     * @since 8.4
+     * @access public
+     * @param string $html The rendered content.
+     * @return string The content with its heading icons.
+    */
+    public static function heading_icons( string $html ) : string {
+
+        if( ! str_contains( $html, 'icon-' ) || ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
+            return $html;
+        }
+
+        // keep the last matching class in the old stylesheet's order
+        $icons = array(
+            'icon-integration'     => 'plug',
+            'icon-ecommerce'       => 'shopping-cart',
+            'icon-application'     => 'app-window',
+            'icon-monitoring'      => 'activity',
+            'icon-backup'          => 'database-backup',
+            'icon-performance'     => 'gauge',
+            'icon-maintainability' => 'code-xml',
+            'icon-security'        => 'shield-check',
+            'icon-communication'   => 'messages-square',
+            'icon-experience'      => 'rotate-ccw-clock',
+        );
+
+        // insert the icon at the end of the opening tag without rebuilding the heading
+        $headings = new class( $html ) extends WP_HTML_Tag_Processor {
+
+            /**
+             * insert_icon
+             *
+             * Insert the rendered SVG after the current opening tag.
+             *
+             * @since 8.4
+             * @access public
+             * @param string $svg The rendered icon markup.
+             * @return void
+            */
+            public function insert_icon( string $svg ) : void {
+
+                $this -> set_bookmark( 'heading' );
+                $tag = $this -> bookmarks['heading'];
+
+                // WordPress 6.2 and 6.3 used end offsets instead of lengths
+                if( isset( $tag -> end ) ) {
+                    $after = $tag -> end + 1;
+                    $this -> lexical_updates[] = new WP_HTML_Text_Replacement( $after, $after, $svg );
+                } else {
+                    $this -> lexical_updates[] = new WP_HTML_Text_Replacement( $tag -> start + $tag -> length, 0, $svg );
+                }
+
+                $this -> release_bookmark( 'heading' );
+
+            }
+
+        };
+
+        while( $headings -> next_tag( 'H3' ) ) {
+            $classes = preg_split( '/[ \t\n\r\f]+/', (string) $headings -> get_attribute( 'class' ), -1, PREG_SPLIT_NO_EMPTY );
+            if( in_array( 'kpt-heading-with-icon', $classes, true ) ) {
+                continue;
+            }
+
+            $matches = array_intersect_key( $icons, array_flip( $classes ) );
+            if( $matches ) {
+                $headings -> add_class( 'kpt-heading-with-icon' );
+                $headings -> insert_icon( self::render_symbol( reset( $matches ) ) );
+            }
+        }
+
+        return $headings -> get_updated_html( );
 
     }
 
