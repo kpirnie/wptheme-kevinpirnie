@@ -88,13 +88,7 @@ if( $anchor ) {
                 <p class="kpt-contact-note"><?php esc_html_e( 'By submitting this form, you consent to Kevin Pirnie collecting and using your contact information to respond to your inquiry and for related business purposes. Your information will be stored securely, shared only with necessary service providers, and retained as outlined in our Privacy Policy.', 'kpt' ); ?></p>
                 <?php if( $protected && ! $preview ) : ?>
                     <input type="hidden" name="g-recaptcha-response">
-                    <p class="kpt-contact-note">
-                        <?php esc_html_e( 'Protected by reCAPTCHA. Google’s', 'kpt' ); ?>
-                        <a href="https://policies.google.com/privacy"><?php esc_html_e( 'Privacy Policy', 'kpt' ); ?></a>
-                        <?php esc_html_e( 'and', 'kpt' ); ?>
-                        <a href="https://policies.google.com/terms"><?php esc_html_e( 'Terms of Service', 'kpt' ); ?></a>
-                        <?php esc_html_e( 'apply.', 'kpt' ); ?>
-                    </p>
+                    <p class="kpt-contact-note"><?php esc_html_e( 'This site is protected by reCAPTCHA.', 'kpt' ); ?></p>
                     <p class="kpt-contact-error" role="alert" hidden><?php esc_html_e( 'Verification could not be completed. Please try again.', 'kpt' ); ?></p>
                 <?php endif; ?>
                 <button type="submit"><?php esc_html_e( 'Send Message', 'kpt' ); ?></button>
