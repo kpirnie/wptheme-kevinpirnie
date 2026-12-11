@@ -113,3 +113,23 @@
 .kpt-contact-mini button {
     width: 100%;
 }
+/* Footer mini contact form consent and disclosure */
+.footer-form fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.footer-form .kpt-contact-fields,
+.footer-form .kpt-contact-error,
+.footer-form button {
+    width: 100%;
+}
+
+.footer-form .kpt-contact-consent,
+.footer-form .kpt-contact-note {
+    margin: 0;
+    font-size: 0.75rem;
+}
