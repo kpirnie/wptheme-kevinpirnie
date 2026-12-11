@@ -21,7 +21,7 @@ $assets = get_template_directory_uri( ) . '/assets/';
 wp_enqueue_style( 'kpt-resume', $assets . 'css/resume.css', array( ), (string) filemtime( KPT_PATH . 'assets/css/resume.css' ) );
 
 // serve the same content in a print-friendly document
-if( '1' === ( $_GET['kpt_resume_print'] ?? '' ) && have_posts( ) && ! post_password_required( get_queried_object_id( ) ) ) {
+if( '1' === get_query_var( 'kpt_resume_print' ) && have_posts( ) && ! post_password_required( get_queried_object_id( ) ) ) {
     the_post( );
     get_template_part( 'partials/resume/print' );
     return;

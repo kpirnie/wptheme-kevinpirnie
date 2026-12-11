@@ -35,6 +35,14 @@ class KPT_Resume {
     */
     public function init( ) : void {
 
+        // keep the print flag when WordPress or Yoast handles the request URL
+        $register_print_query_var = static function ( array $vars ) : array {
+            $vars[] = 'kpt_resume_print';
+            return $vars;
+        };
+        add_filter( 'query_vars', $register_print_query_var );
+        add_filter( 'Yoast\WP\SEO\allowlist_permalink_vars', $register_print_query_var );
+
         // wait until WordPress has the page being edited
         add_action( 'load-post.php', function ( ) {
             $post_id = absint( $_GET['post'] ?? $_POST['post_ID'] ?? 0 );
