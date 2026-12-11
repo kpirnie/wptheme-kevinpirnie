@@ -47,13 +47,13 @@
 }
 
 /* Inline heading icons */
-h3:is(.icon-experience, .icon-communication, .icon-security, .icon-maintainability) {
+h3:is(.icon-experience, .icon-communication, .icon-security, .icon-maintainability, .icon-performance, .icon-backup, .icon-monitoring) {
     display: flex;
     align-items: center;
     gap: 0.5rem;
 }
 
-h3:is(.icon-experience, .icon-communication, .icon-security, .icon-maintainability)::before {
+h3:is(.icon-experience, .icon-communication, .icon-security, .icon-maintainability, .icon-performance, .icon-backup, .icon-monitoring)::before {
     content: '';
     flex: 0 0 24px;
     width: 24px;
@@ -76,4 +76,16 @@ h3:is(.icon-experience, .icon-communication, .icon-security, .icon-maintainabili
 
 .icon-maintainability {
     --heading-icon: url('../images/code-xml.svg');
+}
+
+.icon-performance {
+    --heading-icon: url('../images/gauge.svg');
+}
+
+.icon-backup {
+    --heading-icon: url('../images/database-backup.svg');
+}
+
+.icon-monitoring {
+    --heading-icon: url('../images/activity.svg');
 }
