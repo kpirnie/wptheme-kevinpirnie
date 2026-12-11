@@ -88,6 +88,10 @@ if( ! class_exists( 'KPT' ) ) {
             require_once KPT_PATH . 'work/inc/theme-resume.php';
             ( new KPT_Resume( ) ) -> init( );
 
+            // add excerpt editing to the Posts list
+            require_once KPT_PATH . 'work/inc/theme-quick-edit.php';
+            ( new KPT_Quick_Edit( ) ) -> init( );
+
             // register the standalone article and social menu blocks
             add_action( 'init', function ( ) {
                 register_block_type( KPT_PATH . 'assets/js/blocks/latest-articles' );

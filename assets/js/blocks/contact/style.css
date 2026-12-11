@@ -85,3 +85,6 @@
     }
 }
 
+.grecaptcha-badge {
+    visibility: hidden;
+}
