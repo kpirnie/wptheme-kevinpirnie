@@ -142,7 +142,30 @@
 }
 
 /* Footer CTA and mini contact form */
+.site-footer-column:has(.footer-cta),
+.site-footer-column:has(.footer-form) {
+    display: flex;
+    flex-direction: column;
+}
+
 .site-footer-widgets .footer-cta,
 .site-footer-widgets .footer-form {
     padding-block: clamp(1.75rem, 5vw, 3.5rem);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-cta .kpt-cta-inner,
+.footer-form form {
+    flex: 1;
+}
+
+.footer-form form {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-form fieldset {
+    flex: 1;
 }
