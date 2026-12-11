@@ -47,13 +47,13 @@
 }
 
 /* Inline heading icons */
-h3:is(.icon-experience, .icon-communication, .icon-security, .icon-maintainability, .icon-performance, .icon-backup, .icon-monitoring) {
+h3:is(.icon-experience, .icon-communication, .icon-security, .icon-maintainability, .icon-performance, .icon-backup, .icon-monitoring, .icon-application, .icon-ecommerce, .icon-integration) {
     display: flex;
     align-items: center;
     gap: 0.5rem;
 }
 
-h3:is(.icon-experience, .icon-communication, .icon-security, .icon-maintainability, .icon-performance, .icon-backup, .icon-monitoring)::before {
+h3:is(.icon-experience, .icon-communication, .icon-security, .icon-maintainability, .icon-performance, .icon-backup, .icon-monitoring, .icon-application, .icon-ecommerce, .icon-integration)::before {
     content: '';
     flex: 0 0 24px;
     width: 24px;
@@ -88,4 +88,16 @@ h3:is(.icon-experience, .icon-communication, .icon-security, .icon-maintainabili
 
 .icon-monitoring {
     --heading-icon: url('../images/activity.svg');
+}
+
+.icon-application {
+    --heading-icon: url('../images/app-window.svg');
+}
+
+.icon-ecommerce {
+    --heading-icon: url('../images/shopping-cart.svg');
+}
+
+.icon-integration {
+    --heading-icon: url('../images/plug.svg');
 }
