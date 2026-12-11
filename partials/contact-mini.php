@@ -21,9 +21,15 @@ $protected = ! empty( $settings['kpt_recaptcha_secret_key'] );
 $success = ! $preview && '1' === ( $_GET['contact_success'] ?? '' );
 
 // keep reCAPTCHA out of the editor preview
-if( ! $preview && $protected && $site_key ) {
-    wp_enqueue_script( 'kpt-recaptcha', add_query_arg( 'render', $site_key, 'https://www.google.com/recaptcha/api.js' ), array( ), null, true );
-    wp_enqueue_script( 'kpt-contact', get_template_directory_uri( ) . '/assets/js/contact.js', array( 'kpt-recaptcha' ), wp_get_theme( ) -> get( 'Version' ), true );
+if( ! $preview ) {
+    $dependencies = array( );
+
+    if( $protected && $site_key ) {
+        wp_enqueue_script( 'kpt-recaptcha', add_query_arg( 'render', $site_key, 'https://www.google.com/recaptcha/api.js' ), array( ), null, true );
+        $dependencies[] = 'kpt-recaptcha';
+    }
+
+    wp_enqueue_script( 'kpt-contact', get_template_directory_uri( ) . '/assets/js/contact.js', $dependencies, (string) filemtime( KPT_PATH . 'assets/js/contact.js' ), true );
 }
 
 // setup the privacy policy and block wrapper
