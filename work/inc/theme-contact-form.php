@@ -87,7 +87,8 @@ if ( ! class_exists( 'KPT_Contact_Form' ) ) {
                 'wp-blocks', 'wp-block-editor', 'wp-element', 'wp-server-side-render',
             ), (string) filemtime( KPT_PATH . 'assets/js/blocks/contact/editor.js' ), true );
             wp_register_style( 'kpt-contact-block', $base_url . 'blocks/contact/style.css', array( ), (string) filemtime( KPT_PATH . 'assets/js/blocks/contact/style.css' ) );
-
+            
+            // register the full contact form block
             register_block_type( 'kpt/contact-form-block', array(
                 'api_version'           => 3,
                 'title'                 => __( 'Contact Form', 'kpt' ),
@@ -100,6 +101,25 @@ if ( ! class_exists( 'KPT_Contact_Form' ) ) {
                 'render_callback'       => function ( array $attributes ) : string {
                     ob_start( );
                     get_template_part( 'partials/contact', null, array(
+                        'anchor' => $attributes['anchor'] ?? '',
+                    ) );
+                    return ob_get_clean( );
+                },
+            ) );
+
+            // register the mini contact form block
+            register_block_type( 'kpt/mini-contact-form-block', array(
+                'api_version'           => 3,
+                'title'                 => __( 'Mini Contact Form', 'kpt' ),
+                'category'              => 'widgets',
+                'icon'                  => 'email',
+                'editor_script_handles' => array( 'kpt-contact-editor' ),
+                'style_handles'         => array( 'kpt-contact-block' ),
+                'attributes'            => array( 'anchor' => array( 'type' => 'string' ) ),
+                'supports'              => array( 'anchor' => true, 'html' => false ),
+                'render_callback'       => function ( array $attributes ) : string {
+                    ob_start( );
+                    get_template_part( 'partials/contact-mini', null, array(
                         'anchor' => $attributes['anchor'] ?? '',
                     ) );
                     return ob_get_clean( );
