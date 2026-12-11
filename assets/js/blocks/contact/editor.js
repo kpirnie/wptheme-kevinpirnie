@@ -14,4 +14,14 @@
         },
     });
 
+    blocks.registerBlockType('kpt/mini-contact-form-block', {
+        edit: function ({ attributes }) {
+            return el('div', useBlockProps(), el(ServerSideRender, { block: 'kpt/mini-contact-form-block', attributes }));
+        },
+
+        save: function () {
+            return null;
+        },
+    });
+
 })(window.wp.blocks, window.wp.element, window.wp.blockEditor, window.wp.serverSideRender);
