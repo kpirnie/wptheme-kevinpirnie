@@ -88,3 +88,28 @@
 .grecaptcha-badge {
     visibility: hidden;
 }
+/* Mini Contact Form */
+.kpt-contact-mini .kpt-contact-fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+}
+
+.kpt-contact-mini .kpt-contact-fields :is(input, textarea) {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 0.5rem 0.75rem;
+}
+
+.kpt-contact-mini .kpt-contact-consent {
+    margin-block: 0.75rem;
+    font-size: 0.75rem;
+}
+
+.kpt-contact-mini .kpt-contact-note {
+    margin-block: 0.5rem;
+    font-size: 0.7rem;
+}
+
+.kpt-contact-mini button {
+    width: 100%;
+}
