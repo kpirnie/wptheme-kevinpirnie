@@ -90,8 +90,22 @@
 }
 /* Mini Contact Form */
 .kpt-contact-mini .kpt-contact-fields {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.5rem;
+}
+
+.kpt-contact-mini .kpt-contact-fields :is(input[name="full_name"], textarea) {
+    grid-column: 1 / -1;
+}
+
+.kpt-contact-mini textarea {
+    max-height: 77px;
+}
+
+@media (max-width: 35.99rem) {
+    .kpt-contact-mini .kpt-contact-fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
 .kpt-contact-mini .kpt-contact-fields :is(input, textarea) {
