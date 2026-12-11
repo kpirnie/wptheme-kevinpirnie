@@ -61,14 +61,4 @@ $tags = get_tags( array( 'orderby' => 'count', 'order' => 'DESC' ) );
             </ul>
         </section>
     <?php endif; ?>
-    <?php if( $tags && ! is_wp_error( $tags ) ) : ?>
-        <section class="card article-sidebar-tags">
-            <h2><?php esc_html_e( 'Article Tags', 'kpt' ); ?></h2>
-            <ul class="article-taxonomy-links">
-                <?php foreach( $tags as $tag ) : ?>
-                    <li><a href="<?php echo esc_url( get_tag_link( $tag ) ); ?>"><?php echo esc_html( $tag -> name ); ?></a></li>
-                <?php endforeach; ?>
-            </ul>
-        </section>
-    <?php endif; ?>
 </aside>
