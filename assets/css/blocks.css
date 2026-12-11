@@ -45,3 +45,35 @@
 #content .kpt-cta:last-child .kpt-cta-inner {
     background-color: rgb(10 27 48 / 65%);
 }
+
+/* Inline heading icons */
+h3:is(.icon-experience, .icon-communication, .icon-security, .icon-maintainability) {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+h3:is(.icon-experience, .icon-communication, .icon-security, .icon-maintainability)::before {
+    content: '';
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    background: var(--kp-orange);
+    mask: var(--heading-icon) center / contain no-repeat;
+}
+
+.icon-experience {
+    --heading-icon: url('../images/rotate-ccw-clock.svg');
+}
+
+.icon-communication {
+    --heading-icon: url('../images/messages-square.svg');
+}
+
+.icon-security {
+    --heading-icon: url('../images/shield-check.svg');
+}
+
+.icon-maintainability {
+    --heading-icon: url('../images/code-xml.svg');
+}

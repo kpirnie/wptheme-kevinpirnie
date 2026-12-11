@@ -86,3 +86,6 @@
 .kpt-cta-actions .kpt-cta-secondary {
     border-color: var(--kp-orange, #00c8f5);
 }
+.col-cta {
+    padding-top:0px !important;
+}
