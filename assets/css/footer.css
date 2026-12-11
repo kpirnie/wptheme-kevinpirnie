@@ -57,7 +57,7 @@
 .site-footer-widgets {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-    gap: 1.5rem;
+    gap: 1.5rem clamp(1.5rem, 4vw, 3rem);
     padding-block: 1.5rem;
     border-bottom: 1px solid var(--kp-border);
 }
