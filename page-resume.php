@@ -21,7 +21,7 @@ $assets = get_template_directory_uri( ) . '/assets/';
 wp_enqueue_style( 'kpt-resume', $assets . 'css/resume.css', array( ), (string) filemtime( KPT_PATH . 'assets/css/resume.css' ) );
 
 // serve the same content in a print-friendly document
-if( '1' === get_query_var( 'kpt_resume_print' ) && have_posts( ) && ! post_password_required( get_queried_object_id( ) ) ) {
+if( '1' === ( $_GET['kpt_resume_print'] ?? '' ) && have_posts( ) && ! post_password_required( get_queried_object_id( ) ) ) {
     the_post( );
     get_template_part( 'partials/resume/print' );
     return;
@@ -74,7 +74,7 @@ while( have_posts( ) ) :
                 <iframe title="<?php esc_attr_e( 'Printable resume', 'kpt' ); ?>"></iframe>
                 <div class="kpt-resume-dialog-bar">
                     <button type="button" data-resume-print disabled><?php esc_html_e( 'Print', 'kpt' ); ?></button>
-                    <a href="<?php echo esc_url( $print_url ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Open printable resume', 'kpt' ); ?></a>
+                    <a href="<?php echo esc_url( $print_url ); ?>"><?php esc_html_e( 'Open printable resume', 'kpt' ); ?></a>
                 </div>
             </dialog>
         <?php endif; ?>
