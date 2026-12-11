@@ -69,7 +69,10 @@ if( $anchor ) {
                         <?php esc_html_e( 'Email Address', 'kpt' ); ?>
                     </label>
                     <input type="email" id="<?php echo esc_attr( $form_id . '-email' ); ?>" name="email" placeholder="<?php esc_attr_e( 'Your Email', 'kpt' ); ?>" autocomplete="email" required>
-
+                    <label class="screen-reader-text" for="<?php echo esc_attr( $form_id . '-phone' ); ?>">
+                        <?php esc_html_e( 'Phone Number', 'kpt' ); ?>
+                    </label>
+                    <input type="tel" id="<?php echo esc_attr( $form_id . '-phone' ); ?>" name="phone" placeholder="<?php esc_attr_e( 'Your Phone', 'kpt' ); ?>" autocomplete="tel">
                     <label class="screen-reader-text" for="<?php echo esc_attr( $form_id . '-message' ); ?>">
                         <?php esc_html_e( 'Message', 'kpt' ); ?>
                     </label>
