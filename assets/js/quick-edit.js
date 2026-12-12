@@ -9,6 +9,18 @@
         const tagField = row?.querySelector('textarea[data-wp-taxonomy="post_tag"]')?.closest('.inline-edit-tags-wrap');
         const column = row?.querySelector('.inline-edit-col-right .inline-edit-col');
 
+        const socialField = row?.querySelector('[data-kpt-social-select]');
+        if (socialField) {
+            const status = document.getElementById('post-' + postId)?.querySelector('[data-kpt-social-posted]');
+            const savedValue = status?.dataset.kptSocialPosted ?? '';
+            socialField.value = savedValue;
+
+            // send a social status only when it changes in this edit
+            socialField.addEventListener('change', () => {
+                socialField.name = socialField.value === savedValue ? '' : 'kpt_social_posted';
+            });
+        }
+
         if (!source || (!tagField && !column)) {
             return result;
         }
