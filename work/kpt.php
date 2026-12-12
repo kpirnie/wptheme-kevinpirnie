@@ -91,6 +91,9 @@ if( ! class_exists( 'KPT' ) ) {
             require_once KPT_PATH . 'work/inc/theme-resume.php';
             ( new KPT_Resume( ) ) -> init( );
 
+            // register the page editor field and list column
+            $this -> add_page_settings( );
+
             // add excerpt editing to the Posts list
             require_once KPT_PATH . 'work/inc/theme-quick-edit.php';
             ( new KPT_Quick_Edit( ) ) -> init( );
@@ -198,6 +201,54 @@ if( ! class_exists( 'KPT' ) ) {
                     ),
                 ),
             ) );
+
+        }
+
+        /**
+         * add_page_settings
+         *
+         * Add the secondary title field and display it on the Pages list.
+         * @since 8.4
+         * @access private
+        */
+        private function add_page_settings( ) : void {
+
+            // show the secondary title immediately after the selection checkbox
+            add_filter( 'manage_page_posts_columns', function ( array $columns ) : array {
+                $page_columns = array( );
+                foreach( $columns as $key => $label ) {
+                    $page_columns[$key] = $label;
+                    if( 'cb' === $key ) {
+                        $page_columns['sec_title'] = __( 'Title', 'kpt' );
+                    }
+                }
+
+                return $page_columns;
+            } );
+
+            add_action( 'manage_page_posts_custom_column', function ( string $column, int $post_id ) : void {
+                if( 'sec_title' === $column ) {
+                    $secondary_title = get_post_meta( $post_id, 'page_secondary_title', true );
+                    if( is_string( $secondary_title ) ) {
+                        echo esc_html( $secondary_title );
+                    }
+                }
+            }, 10, 2 );
+
+            // keep the existing Page Options box and saved meta key
+            $framework = Loader::init( );
+            if( $framework ) {
+                $framework -> addMetaBox( array(
+                    'id'         => 'kpt_hero_settings',
+                    'title'      => __( 'Page Options', 'kpt' ),
+                    'post_types' => array( 'page' ),
+                    'context'    => 'side',
+                    'priority'   => 'high',
+                    'fields'     => array(
+                        array( 'id' => 'page_secondary_title', 'type' => 'text', 'label' => __( 'Secondary Title', 'kpt' ), 'description' => __( 'Shown in the Pages list.', 'kpt' ) ),
+                    ),
+                ) );
+            }
 
         }
 
